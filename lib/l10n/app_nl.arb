@@ -1,0 +1,144 @@
+{
+  "appTitle": "Mistborn Dominance",
+  "companionApp": "Companion App",
+  "onboardingWelcomeTitle": "Welkom bij Mistborn Dominance!",
+  "onboardingWelcomeDescription": "Jouw digitale metgezel voor het beheren van de Dominance Track in Mistborn: Deckbuilding Game.",
+  "onboardingDominanceTitle": "Beheer de Dominance Track",
+  "onboardingDominanceDescription": "Druk op \"Dominance Up\" om de Dominance Track te verhogen en events automatisch te activeren.",
+  "onboardingEventsTitle": "Dynamische Evenementen",
+  "onboardingEventsDescription": "Evenementen worden automatisch gegenereerd op basis van jouw positie en de actieve configuraties.",
+  "onboardingConfigsTitle": "Aanpasbare Configuraties",
+  "onboardingConfigsDescription": "Importeer en exporteer configuratiebestanden om de evenementen van het spel volledig aan te passen.",
+  "onboardingReadyTitle": "Laten we beginnen!",
+  "onboardingReadyDescription": "Alles is klaar. Veel plezier met je spel Mistborn: Deckbuilding Game!",
+  "onboardingSkip": "Overslaan",
+  "onboardingPrevious": "Vorige",
+  "onboardingNext": "Volgende",
+  "onboardingStart": "Beginnen",
+  "errorMessage": "Fout: {details}",
+  "@errorMessage": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "customBadge": "Aangepast",
+  "settingsTooltip": "Instellingen",
+  "difficultyLabel": "Moeilijkheidsgraad",
+  "dominanceTrackLabel": "Dominance Track",
+  "rowLabel": "Rij",
+  "rowTotalSuffix": "/ 16",
+  "xValueLabel": "X-waarde",
+  "dominanceUpButton": "Dominance Up",
+  "newGameButton": "Nieuw Spel",
+  "currentEventTitle": "Huidig Evenement",
+  "gameOverTitle": "GAME OVER",
+  "gameOverDescription": "De Lord Ruler heeft gezegevierd.\n\nDe helden zijn verslagen en Luthadel is onderworpen aan zijn absolute heerschappij.",
+  "gameOverRetry": "Druk op \"Nieuw Spel\" om het opnieuw te proberen.",
+  "calmMistMessage": "De mist blijft kalm... voorlopig.\n\nDruk op \"Dominance Up\" om het volgende event te activeren.",
+  "xIncreasedMessage": "X is verhoogd naar {x}!",
+  "@xIncreasedMessage": {
+    "placeholders": {
+      "x": {}
+    }
+  },
+  "eventHistoryTitle": "Evenementengeschiedenis",
+  "noEventsYetMessage": "Nog geen evenementen.\n\nNaarmate je verder komt op de Dominance Track,\nzullen de evenementen hier verschijnen.",
+  "historyRowMessage": "Rij {row} (X={x})",
+  "@historyRowMessage": {
+    "placeholders": {
+      "row": {},
+      "x": {}
+    }
+  },
+  "configPageTitle": "Evenementeninstellingen",
+  "importConfigButton": "Configuratie Importeren",
+  "availableConfigsTitle": "Beschikbare Configuraties",
+  "noCustomConfigsMessage": "Nog geen aangepaste configuraties.",
+  "defaultConfigLabel": "Standaardconfiguratie",
+  "customConfigLabel": "Aangepaste configuratie",
+  "exportTooltip": "Exporteren",
+  "deleteTooltip": "Verwijderen",
+  "confirmDialogTitle": "Configuratie Verwijderen",
+  "confirmDeleteMessage": "Weet je zeker dat je \"{name}\" wilt verwijderen?",
+  "@confirmDeleteMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "nameDialogTitle": "Naam van de Configuratie",
+  "nameDialogHint": "Voer een naam in...",
+  "cancelButton": "Annuleren",
+  "saveButton": "Opslaan",
+  "confirmButton": "Bevestigen",
+  "configActivatedMessage": "Configuratie geactiveerd",
+  "configDeletedMessage": "Configuratie verwijderd",
+  "configImportedMessage": "Configuratie \"{name}\" succesvol geÃ¯mporteerd",
+  "@configImportedMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "errorLoadingConfigs": "Fout bij het laden van configuraties: {details}",
+  "@errorLoadingConfigs": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "errorImportingConfig": "Fout bij het importeren van bestand: {details}",
+  "@errorImportingConfig": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "errorExportingConfig": "Fout bij het exporteren van configuratie: {details}",
+  "@errorExportingConfig": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "errorActivatingConfig": "Fout bij het activeren van configuratie: {details}",
+  "@errorActivatingConfig": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "errorDeletingConfig": "Fout bij het verwijderen van configuratie: {details}",
+  "@errorDeletingConfig": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "errorGeneric": "Fout: {details}",
+  "@errorGeneric": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "invalidJsonError": "Ongeldig JSON-bestand: {details}",
+  "@invalidJsonError": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "configMissingDifficultyError": "De configuratie moet ten minste Ã©Ã©n moeilijkheidsgraad hebben",
+  "configMissingEventsError": "De configuratie moet ten minste Ã©Ã©n evenement hebben",
+  "deleteDefaultConfigError": "De standaardconfiguratie kan niet worden verwijderd",
+  "languageSectionTitle": "Taal",
+  "languageAutoOption": "Automatisch (taal van het apparaat)",
+  "languageSpanishOption": "Spaans",
+  "languageEnglishOption": "Engels",
+  "languageDutchOption": "Nederlands",
+  "shareConfigMessage": "Mistborn Dominance-configuratie: {name}",
+  "@shareConfigMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "builtInConfigLabel": "Ingebouwde configuratie",
+  "trackIntroName": "Intro",
+  "trackStandardAName": "Standard A",
+  "trackStandardBName": "Standard B",
+  "trackHardAName": "Hard A",
+  "trackHardBName": "Hard B",
+  "trackExtremeName": "Extreme"
+}

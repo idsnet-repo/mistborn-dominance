@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "id": "hard_a_x01_01",
+      "text": "No effect.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x01_02",
+      "text": "Each player Flares a metal or takes 4.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x02_01",
+      "text": "Each player takes 5.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x02_02",
+      "text": "Each player must Flare a metal or defeat an Ally. Complete this effect twice.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x03_01",
+      "text": "The active player must Flare 2 metals or draw another Lord Ruler card.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x04_01",
+      "text": "Each player may take 6. If they do, they may refresh up to 2 metals.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x04_02",
+      "text": "Each player gains 2 random cards from the market deck, then takes damage equal to twice the cost of the more expensive card.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x04_03",
+      "text": "For each Adversary a player has they must Flare a metal or defeat an Ally.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x05_01",
+      "text": "Each player takes 3 for each of their Flared metals.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x06_01",
+      "text": "In turn order, each player must add 2 eliminated Funding cards to the top of their deck, or take 4.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x06_02",
+      "text": "Each player draws 1 card then discards 2 cards.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x07_01",
+      "text": "Each player must Flare 2 metals or discard the most expensive card in their hand.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x07_02",
+      "text": "Each player takes 3 for each of their Flared metals.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x08_01",
+      "text": "The Mists Rise! Each player refreshes all metals and may eliminate any number of cards in their hand, then draw back to 5.",
+      "dominance": 8,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x08_02",
+      "text": "Each player takes 10.",
+      "dominance": 8,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x08_03",
+      "text": "Additional Dominance does 10 to each player.",
+      "dominance": 8,
+      "source": "print_play",
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "hard_a",
+      "name": "Hard A",
+      "xCurve": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8
+      ]
+    }
+  ]
+}

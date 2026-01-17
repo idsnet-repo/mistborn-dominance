@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "id": "intro_x01_01",
+      "text": "No effect.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x01_02",
+      "text": "Each player Flares a metal or takes 3.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x01_03",
+      "text": "Each player takes 3.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x02_01",
+      "text": "The player with the most health takes 4.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x02_02",
+      "text": "Each player must defeat one Ally of their choice.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x02_03",
+      "text": "The player with the least health takes 3.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x02_04",
+      "text": "Each player may take 4. If they do, they draw 2 cards.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x03_01",
+      "text": "Defeat each player's highest cost Ally.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x03_02",
+      "text": "Each player may Flare any number of metals, then take 3 for each unflared metal.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x03_03",
+      "text": "The player with the most health takes 6.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x04_01",
+      "text": "Players take collective 4 equal to the number of players multiplied by 4.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x04_02",
+      "text": "For each Ally they have, each player must either defeat the Ally or take 3.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x04_03",
+      "text": "Each player takes 5, then gains an Atium token.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x05_01",
+      "text": "The Mists Rise! Each player refreshes all metals.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x05_02",
+      "text": "Each player takes 7.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x05_03",
+      "text": "Additional Dominance does 10 to each player.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "intro",
+      "name": "Intro",
+      "xCurve": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "id": "extreme_x02_01",
+      "text": "Cada jugador recibe 2.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x03_01",
+      "text": "Cada jugador recibe 3 y debe derrotar a un Aliado de su elecciÃ³n.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x03_02",
+      "text": "Cada jugador recibe 3.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x04_01",
+      "text": "Cada jugador debe recibir 4 y derrotar a un Aliado de su elecciÃ³n.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x04_02",
+      "text": "Cada jugador recibe 4.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x05_01",
+      "text": "Cada jugador recibe 5.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x05_02",
+      "text": "Cada jugador debe recibir 5 y derrotar a un Aliado de su elecciÃ³n.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x06_01",
+      "text": "Cada jugador recibe 6.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x06_02",
+      "text": "Cada jugador recibe 6.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x07_01",
+      "text": "Cada jugador debe recibir 7 y derrotar a un Aliado de su elecciÃ³n.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x07_02",
+      "text": "Cada jugador recibe 7.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x08_01",
+      "text": "Cada jugador recibe 8.",
+      "dominance": 8,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x08_02",
+      "text": "Cada jugador debe recibir 8 y derrotar a un Aliado de su elecciÃ³n.",
+      "dominance": 8,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x09_01",
+      "text": "Â¡Las Brumas se Elevan! Todos los jugadores derrotados pueden volver a la vida con 16 de salud.",
+      "dominance": 9,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x10_01",
+      "text": "Cada jugador recibe 10.",
+      "dominance": 10,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x10_02",
+      "text": "Dominance adicional hace 15 a cada jugador.",
+      "dominance": 10,
+      "source": "print_play",
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "extreme",
+      "name": "Extreme",
+      "xCurve": [
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8,
+        9,
+        10
+      ]
+    }
+  ]
+}

@@ -11,7 +11,7 @@ Una aplicación companion para el juego de mesa **Mistborn: The Deckbuilding Gam
 ### 🎮 **Gameplay Dinámico**
 - **Dominance Track interactivo**: Progresión visual del track con valores X automáticos
 - **Eventos contextuales**: Sistema inteligente de eventos basado en la posición actual
-- **Múltiples dificultades**: Diferentes curvas de progresión para variar la experiencia
+- **Multiples dominance tracks**: Intro, Standard A/B, Hard A/B, Extreme y custom
 
 ### 🎯 **Sistema de Eventos Avanzado** 
 - **Eventos específicos**: Aparecen solo en valores X determinados
@@ -22,7 +22,7 @@ Una aplicación companion para el juego de mesa **Mistborn: The Deckbuilding Gam
 ### ⚙️ **Configuración Personalizable**
 - **Importar/Exportar**: Crea y comparte tus propias configuraciones de eventos
 - **Validación automática**: Sistema robusto de validación de archivos JSON
-- **Múltiples configuraciones**: Cambia entre diferentes sets de eventos
+- **Seleccion rapida**: Elige el Dominance Track desde el dropdown principal
 - **Gestión intuitiva**: Interfaz fácil para manejar configuraciones
 
 ### 🎨 **Diseño Temático Mistborn**
@@ -63,9 +63,9 @@ flutter build apk --release
 
 ### 🎯 **Flujo Básico de Juego**
 
-1. **Selecciona la dificultad** en el dropdown superior
+1. **Selecciona el Dominance Track** en el dropdown superior
 2. **Pulsa "Dominance Up"** para avanzar en el track
-3. **Lee el evento** que aparece y aplícalo al juego
+3. **Lee el evento** que aparece y aplicalo al juego
 4. **Observa el incremento de X** cuando se muestre el banner dorado
 5. **Consulta el historial** para revisar eventos anteriores
 6. **Reinicia** con "Nueva Partida" cuando sea necesario

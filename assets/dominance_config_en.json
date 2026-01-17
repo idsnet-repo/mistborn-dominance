@@ -1,0 +1,739 @@
+{
+  "events": [
+    {
+      "id": "normal_r01_e01_damage_all_3",
+      "text": "Each player takes 3 damage.",
+      "tags": [
+        "damage",
+        "mild"
+      ],
+      "source": "intro_like",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 1
+    },
+    {
+      "id": "normal_r01_e01_damage_all_1",
+      "text": "Each player must flare a metal or take 3 damage.",
+      "tags": [
+        "damage",
+        "mild"
+      ],
+      "source": "intro_like",
+      "weight": 2,
+      "maxTimesPerGame": 1,
+      "dominance": 1
+    },
+    {
+      "id": "normal_r01_e02_discard_1",
+      "text": "The Lord Ruler demands tribute: each player discards 1 card from their hand.",
+      "tags": [
+        "discard",
+        "hand"
+      ],
+      "source": "intro_like",
+      "weight": 1,
+      "dominance": 1
+    },
+    {
+      "id": "normal_r02_e01_damage_or_discard",
+      "text": "Each player takes {X} damage or discards 1 card from their hand.",
+      "tags": [
+        "damage",
+        "discard",
+        "choice"
+      ],
+      "source": "intro_like",
+      "maxTimesPerGame": 1,
+      "weight": 2,
+      "dominance": 0
+    },
+    {
+      "id": "normal_r02_e02_discard_highest_cost",
+      "text": "Discard the highest-cost card in your hand.",
+      "tags": [
+        "discard",
+        "hand"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 2
+    },
+    {
+      "id": "normal_r02_e02_discard_highest_cost",
+      "text": "All Allies in play with more than 2 shield are defeated.",
+      "tags": [
+        "discard",
+        "hand"
+      ],
+      "source": "custom",
+      "weight": 2,
+      "maxTimesPerGame": 1,
+      "dominance": 2
+    },
+    {
+      "id": "normal_r02_e04_mill_top_1",
+      "text": "The player with the most Health takes 6 damage.",
+      "tags": [
+        "damage",
+        "targeted"
+      ],
+      "source": "intro_like",
+      "weight": 3,
+      "dominance": 2
+    },
+    {
+      "id": "normal_r03_e01_damage_x_all",
+      "text": "Each player takes {X} damage.",
+      "tags": [
+        "damage"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "dominance": 3
+    },
+    {
+      "id": "normal_r03_e01_damage_x_all",
+      "text": "The player with the fewest Health points takes 5 damage.",
+      "tags": [
+        "damage"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "dominance": 3
+    },
+    {
+      "id": "normal_r01_e04_tap_in_play",
+      "text": "The Obligators watch the city: discard up to 2 Ally cards you have in play.",
+      "tags": [
+        "tap",
+        "board_control"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 3
+    },
+    {
+      "id": "normal_r03_e02_discard_top_each",
+      "text": "Each player can take 4 damage to their Health. If they do, draw 2 cards.",
+      "tags": [
+        "damage",
+        "deck"
+      ],
+      "source": "standard_a_like",
+      "weight": 1,
+      "dominance": 3
+    },
+    {
+      "id": "normal_r03_e03_cant_burn_metal_next_turn",
+      "text": "Choose 1 metal you have burned this turn. You must flare that metal.",
+      "tags": [
+        "metals",
+        "restriction"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 3
+    },
+    {
+      "id": "normal_r04_e01_damage_x_or_discard",
+      "text": "Each player takes 2*{X} damage or discards 2 cards from their hand.",
+      "tags": [
+        "damage",
+        "discard",
+        "choice"
+      ],
+      "source": "standard_a_like",
+      "maxTimesPerGame": 1,
+      "weight": 1,
+      "dominance": 3
+    },
+    {
+      "id": "normal_r04_e03_tap_all_in_play_one_player",
+      "text": "The player with the most Ally cards in play must discard up to 2 of those cards.",
+      "tags": [
+        "tap",
+        "board_control"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 3
+    },
+    {
+      "id": "normal_r05_e01_damage_x_all",
+      "text": "Each player takes {X} damage.",
+      "tags": [
+        "damage"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "dominance": 4
+    },
+    {
+      "id": "normal_r05_e02_discard_2_or_damage",
+      "text": "Each player discards 2 cards from their hand or takes {X} damage.",
+      "tags": [
+        "discard",
+        "damage",
+        "choice"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 4
+    },
+    {
+      "id": "normal_r05_e02_discard_2_or_damage",
+      "text": "The player with the most Health points takes 10 damage.",
+      "tags": [
+        "discard",
+        "damage"
+      ],
+      "source": "intro_like",
+      "weight": 3,
+      "maxTimesPerGame": 1,
+      "dominance": 4
+    },
+    {
+      "id": "normal_r05_e03_mill_top_2",
+      "text": "Discard the top 2 cards of your deck.",
+      "tags": [
+        "mill",
+        "deck"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 4
+    },
+    {
+      "id": "normal_r05_e04_tap_two_in_play",
+      "text": "The Inquisitors patrol Luthadel: each player must discard up to 2 Ally cards they have in play.",
+      "tags": [
+        "tap",
+        "board_control"
+      ],
+      "source": "custom",
+      "weight": 2,
+      "maxTimesPerGame": 1,
+      "dominance": 4
+    },
+    {
+      "id": "normal_r06_e01_damage_x_lowest_hp",
+      "text": "Players collectively take as much {X} damage as the number of players multiplied by 5.",
+      "tags": [
+        "damage",
+        "targeted"
+      ],
+      "source": "intro_like",
+      "weight": 2,
+      "maxTimesPerGame": 1,
+      "dominance": 5
+    },
+    {
+      "id": "normal_r06_e02_flare_all_metals_this_turn",
+      "text": "You must flare all the metals you have burned this turn.",
+      "tags": [
+        "metals",
+        "flare"
+      ],
+      "source": "custom",
+      "weight": 2,
+      "maxTimesPerGame": 1,
+      "dominance": 5
+    },
+    {
+      "id": "normal_r06_e03_damage_per_metal_burned",
+      "text": "You take 3 damage for each unique metal you have burned this turn (maximum {X} damage).",
+      "tags": [
+        "metals",
+        "damage"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 5
+    },
+    {
+      "id": "normal_r07_e01_damage_x_all_then_draw1",
+      "text": "Each player takes {X} damage. Then, each player draws 1 card.",
+      "tags": [
+        "damage",
+        "draw"
+      ],
+      "source": "custom",
+      "weight": 2,
+      "dominance": 6
+    },
+    {
+      "id": "normal_r06_e01_damage_x_all_then_draw1",
+      "text": "Each player takes 6 damage and then gains 1 Atium.",
+      "tags": [
+        "damage",
+        "draw"
+      ],
+      "source": "intro_like",
+      "weight": 2,
+      "dominance": 6
+    },
+    {
+      "id": "normal_r07_e02_lock_one_metal_next_turn",
+      "text": "The Lord Ruler corrupts you: Choose 1 metal from your reserve. You cannot burn that metal until the end of the game.",
+      "tags": [
+        "metals",
+        "restriction"
+      ],
+      "source": "custom",
+      "weight": 2,
+      "maxTimesPerGame": 1,
+      "dominance": 6
+    },
+    {
+      "id": "normal_r07_e04_mist_confusion_reorder_top3",
+      "text": "The mists confuse your steps: look at the top 3 cards of your deck, discard 1 and remove the remaining two.",
+      "tags": [
+        "deck",
+        "selection"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 6
+    },
+    {
+      "id": "normal_r08_e01_damage_x_all_discard1",
+      "text": "Each player takes {X} damage and discards 1 card from their hand.",
+      "tags": [
+        "damage",
+        "discard"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "maxTimesPerGame": 1,
+      "dominance": 6
+    },
+    {
+      "id": "normal_r08_e02_tap_all_in_play_highest_hp",
+      "text": "The player with the most Health must remove 1 of their Allies.",
+      "tags": [
+        "tap",
+        "board_control"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 6
+    },
+    {
+      "id": "normal_r08_e03_skaa_riots_all_mill_2",
+      "text": "Unrest among the skaa: each player discards the top 3 cards of their deck.",
+      "tags": [
+        "mill",
+        "deck"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 6
+    },
+    {
+      "id": "normal_r08_e04_lose_metal_this_game_soft",
+      "text": "Choose 1 metal you have burned this round. You cannot burn it until the end of the game.",
+      "tags": [
+        "metals",
+        "restriction"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 6
+    },
+    {
+      "id": "normal_r09_e01_damage_x_all_and_mill1",
+      "text": "Each player takes {X} damage and discards the top card of their deck.",
+      "tags": [
+        "damage",
+        "mill"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r09_e02_discard2_or_damage_x",
+      "text": "Each player discards 2 cards from their hand or takes {X} damage.",
+      "tags": [
+        "discard",
+        "damage",
+        "choice"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r09_e03_tap_all_metals_in_play",
+      "text": "Metal reserves are depleted: exhaust (tap) all cards related to metals you have in play.",
+      "tags": [
+        "tap",
+        "metals",
+        "board_control"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r09_e04_look3_keep1_mill2",
+      "text": "Look at the top 3 cards of your deck. Put 1 into your hand and discard the other 2.",
+      "tags": [
+        "deck",
+        "selection",
+        "mill"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r10_e01_damage_x_lowest_hp_and_tap",
+      "text": "The player with the least Health takes {X} damage and must exhaust (tap) 1 card they have in play.",
+      "tags": [
+        "damage",
+        "tap",
+        "targeted"
+      ],
+      "source": "custom",
+      "weight": 2,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r10_e02_flare_all_metals_this_turn_hard",
+      "text": "You must flare all the metals you have burned this turn.",
+      "tags": [
+        "metals",
+        "flare"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r10_e03_damage_per_card_in_play",
+      "text": "You take 1 damage for every 2 cards you have in play (rounded up), up to a maximum of {X} damage.",
+      "tags": [
+        "damage",
+        "board_control"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r10_e04_each_discards_played_this_turn",
+      "text": "Each player chooses 1 card they have played this turn and discards it.",
+      "tags": [
+        "discard",
+        "tempo"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r11_e01_damage_x_all_and_discard1",
+      "text": "Each player takes {X} damage and discards 1 card from their hand.",
+      "tags": [
+        "damage",
+        "discard"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r11_e02_skaa_spies_reveal_hand",
+      "text": "skaa spies reveal your plans: reveal your hand and discard 2 cards of your choice.",
+      "tags": [
+        "discard",
+        "info"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r11_e03_lock_metal_for_two_turns",
+      "text": "Choose 1 metal you have burned this turn. You cannot use that metal until the end of the game. You can still use Atium to burn that metal.",
+      "tags": [
+        "metals",
+        "restriction"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r11_e04_mist_storm_shuffle_discard_into_deck",
+      "text": "Mist storm: shuffle your discard pile into your deck.",
+      "tags": [
+        "deck",
+        "discard_pile"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r12_e01_damage_x_all_strong",
+      "text": "The power of the Lord Ruler grows: each player takes {X} damage.",
+      "tags": [
+        "damage"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r12_e02_discard3_or_damage_x",
+      "text": "Each player discards 3 cards from their hand or takes {X} damage.",
+      "tags": [
+        "discard",
+        "damage",
+        "choice"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r12_e03_tap_all_in_play_yours",
+      "text": "The Inquisitors attack: exhaust (tap) all cards you have in play.",
+      "tags": [
+        "tap",
+        "board_control"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r12_e04_mill_top_3",
+      "text": "Discard the top 3 cards of your deck.",
+      "tags": [
+        "mill",
+        "deck"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r13_e01_damage_x_all_and_discard2",
+      "text": "Each player takes {X} damage and discards 2 cards from their hand.",
+      "tags": [
+        "damage",
+        "discard"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r13_e02_sacrifice_in_play_or_big_damage",
+      "text": "Choose: discard 1 card you have in play or take {X} damage.",
+      "tags": [
+        "board_control",
+        "damage",
+        "choice"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r13_e03_lock_two_metals_for_two_turns",
+      "text": "Choose up to 2 metals you have burned this turn. You cannot burn those metals during your next 2 turns.",
+      "tags": [
+        "metals",
+        "restriction"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r13_e04_riots_all_mill_3",
+      "text": "Serious unrest in the city: each player discards the top 3 cards of their deck.",
+      "tags": [
+        "mill",
+        "deck"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r14_e01_damage_x_lowest_and_highest_hp",
+      "text": "The player with the least Health and the player with the most Health each take {X} damage.",
+      "tags": [
+        "damage",
+        "targeted"
+      ],
+      "source": "custom",
+      "weight": 2,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r14_e02_permanent_lose_one_metal_used_this_turn",
+      "text": "The Lord Ruler marks your spirit: choose 1 metal you have burned this turn. You cannot burn that metal again for the rest of the game.",
+      "tags": [
+        "metals",
+        "permanent_penalty"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r14_e03_tap_all_in_play_and_cant_untap_next_turn",
+      "text": "Remove all Ally cards you have in play.",
+      "tags": [
+        "tap",
+        "board_control",
+        "tempo"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r14_e04_discard_hand_to_draw2_or_damage_x",
+      "text": "Choose: discard your entire hand and draw 2 cards, or take {X} damage.",
+      "tags": [
+        "discard",
+        "draw",
+        "damage",
+        "choice"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r15_e01_big_damage_x_all",
+      "text": "The will of the Lord Ruler crushes all resistance: each player takes {X} damage.",
+      "tags": [
+        "damage"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "maxTimesPerGame": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r15_e02_permanent_lose_one_metal_from_reserve",
+      "text": "The Lord Ruler has excised your ability to burn a metal: choose 1 metal from your reserve. You cannot burn that metal again for the rest of the game.",
+      "tags": [
+        "metals",
+        "permanent_penalty"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r15_e03_discard2_in_play_or_damage_x",
+      "text": "Choose: discard 2 cards you have in play or take {X} damage.",
+      "tags": [
+        "board_control",
+        "damage",
+        "choice"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r15_e04_mist_eruption_shuffle_all_discard_into_deck",
+      "text": "Mist eruption: shuffle your entire discard pile and place it on top of your deck.",
+      "tags": [
+        "deck",
+        "discard_pile"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r16_e01_massive_damage_x_all",
+      "text": "Absolute dominance: each player takes {X} damage.",
+      "tags": [
+        "damage",
+        "finale"
+      ],
+      "source": "custom",
+      "weight": 2,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r16_e02_permanent_lose_one_metal_used_this_round",
+      "text": "The Lord Ruler tears away part of your soul: choose 2 metals you have burned in this round. You cannot burn those metals again for the rest of the game.",
+      "tags": [
+        "metals",
+        "permanent_penalty"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r16_e03_everyone_discards_hand",
+      "text": "All players discard their hand.",
+      "tags": [
+        "discard",
+        "hand",
+        "finale"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 8
+    },
+    {
+      "id": "generic_event_01",
+      "text": "The wind whispers secrets: draw 1 additional card on your next turn.",
+      "tags": [
+        "generic",
+        "draw"
+      ],
+      "source": "custom",
+      "maxTimesPerGame": 1,
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "normal",
+      "name": "Normal",
+      "xCurve": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5
+      ]
+    }
+  ]
+}

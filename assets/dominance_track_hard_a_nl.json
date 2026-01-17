@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "id": "hard_a_x01_01",
+      "text": "Geen effect.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x01_02",
+      "text": "Elke speler Flare een metaal of krijgt er 4.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x02_01",
+      "text": "Elke speler krijgt er 5.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x02_02",
+      "text": "Elke speler moet een metaal Flare of een Bondgenoot verslaan. Voer dit effect twee keer uit.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x03_01",
+      "text": "De actieve speler moet 2 metalen Flare of nog een Lord Ruler kaart trekken.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x04_01",
+      "text": "Elke speler mag er 6 nemen. Als ze dat doen, mogen ze tot 2 metalen verversen.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x04_02",
+      "text": "Elke speler krijgt 2 willekeurige kaarten van de marktstapel en krijgt vervolgens schade gelijk aan twee keer de kosten van de duurste kaart.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x04_03",
+      "text": "Voor elke Tegenstander die een speler heeft, moet deze een metaal Flare of een Bondgenoot verslaan.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x05_01",
+      "text": "Elke speler krijgt er 3 voor elk van hun Flared metalen.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x06_01",
+      "text": "In beurtvolgorde moet elke speler 2 geÃ«limineerde Funding-kaarten bovenop hun deck leggen, of er 4 nemen.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x06_02",
+      "text": "Elke speler trekt 1 kaart en legt daarna 2 kaarten af.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x07_01",
+      "text": "Elke speler moet 2 metalen Flare of de duurste kaart uit hun hand afleggen.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x07_02",
+      "text": "Elke speler krijgt er 3 voor elk van hun Flared metalen.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x08_01",
+      "text": "De Mists Rise! Elke speler ververst alle metalen en mag een willekeurig aantal kaarten in hun hand elimineren, en trekt daarna terug tot 5.",
+      "dominance": 8,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x08_02",
+      "text": "Elke speler krijgt er 10.",
+      "dominance": 8,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x08_03",
+      "text": "Extra Dominance brengt 10 schade toe aan elke speler.",
+      "dominance": 8,
+      "source": "print_play",
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "hard_a",
+      "name": "Hard A",
+      "xCurve": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8
+      ]
+    }
+  ]
+}

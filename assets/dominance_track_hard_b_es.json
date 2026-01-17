@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "id": "hard_b_x01_01",
+      "text": "Sin efecto.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x02_01",
+      "text": "Cada jugador Flare un metal o recibe 4.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x02_02",
+      "text": "Cada jugador recibe 5.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x03_01",
+      "text": "Cada jugador recibe 4 por cada Adversario frente a ellos.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x03_02",
+      "text": "Limpia todos los cubos negros de los escudos de los Adversarios.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x04_01",
+      "text": "Cada jugador puede recibir 6. Si lo hacen, ganan 3 boxings.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x04_02",
+      "text": "Cada jugador recibe 3 y derrota a un Aliado por cada Adversario frente a ellos.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x04_03",
+      "text": "En orden de turno, cada jugador debe elegir un Adversario derrotado, si es posible, y ponerlo en juego frente a ellos.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x04_04",
+      "text": "Limpia todos los cubos negros de los escudos de los Adversarios.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x05_01",
+      "text": "Derrota al Aliado de mayor coste de cada jugador. Cada jugador recibe 6.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x05_02",
+      "text": "Cada jugador recibe 4 por cada escudo no cubierto de los Adversarios frente a ellos.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x06_01",
+      "text": "Cada jugador roba 2 cartas y luego descarta 3 cartas.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x06_02",
+      "text": "En orden de turno, cada jugador debe elegir un Adversario derrotado, si es posible, y ponerlo en juego frente a ellos.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x07_01",
+      "text": "Â¡Las Brumas se Elevan! Cada jugador refresca todos los metales o derrota hasta 2 Adversarios frente a ellos.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x07_02",
+      "text": "Cada jugador recibe 10.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x07_03",
+      "text": "Dominance adicional hace 10 a cada jugador.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "hard_b",
+      "name": "Hard B",
+      "xCurve": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8
+      ]
+    }
+  ]
+}

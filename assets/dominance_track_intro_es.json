@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "id": "intro_x01_01",
+      "text": "Sin efecto.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x01_02",
+      "text": "Cada jugador hace Flare a un metal o recibe 3.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x01_03",
+      "text": "Cada jugador recibe 3.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x02_01",
+      "text": "El jugador con mÃ¡s salud recibe 4.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x02_02",
+      "text": "Cada jugador debe derrotar a un Aliado de su elecciÃ³n.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x02_03",
+      "text": "El jugador con menos salud recibe 3.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x02_04",
+      "text": "Cada jugador puede recibir 4. Si lo hace, roba 2 cartas.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x03_01",
+      "text": "Derrota al Aliado de mayor coste de cada jugador.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x03_02",
+      "text": "Cada jugador puede hacer Flare a cualquier cantidad de metales, luego recibe 3 por cada metal sin Flare.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x03_03",
+      "text": "El jugador con mÃ¡s salud recibe 6.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x04_01",
+      "text": "Los jugadores reciben de forma colectiva 4 igual al nÃºmero de jugadores multiplicado por 4.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x04_02",
+      "text": "Por cada Aliado que tenga, cada jugador debe derrotar al Aliado o recibir 3.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x04_03",
+      "text": "Cada jugador recibe 5, luego gana una ficha de Atium.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x05_01",
+      "text": "Â¡Las Brumas se Elevan! Cada jugador refresca todos los metales.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x05_02",
+      "text": "Cada jugador recibe 7.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x05_03",
+      "text": "Dominance adicional hace 10 a cada jugador.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "intro",
+      "name": "Intro",
+      "xCurve": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "appTitle": "Mistborn Dominance",
+  "companionApp": "Companion App",
+  "onboardingWelcomeTitle": "?Bienvenido a Mistborn Dominance!",
+  "onboardingWelcomeDescription": "Tu compa?ero digital para gestionar el Dominance Track en Mistborn: Deckbuilding Game.",
+  "onboardingDominanceTitle": "Gestiona el Dominance Track",
+  "onboardingDominanceDescription": "Presiona \"Dominance Up\" para avanzar en el track y activar eventos autom?ticamente.",
+  "onboardingEventsTitle": "Eventos Din?micos",
+  "onboardingEventsDescription": "Los eventos se generan autom?ticamente basados en tu posici?n y las configuraciones activas.",
+  "onboardingConfigsTitle": "Configuraciones Personalizables",
+  "onboardingConfigsDescription": "Importa y exporta archivos de configuraci?n para personalizar completamente los eventos del juego.",
+  "onboardingReadyTitle": "?Comencemos!",
+  "onboardingReadyDescription": "Todo est? listo. ?Que disfrutes tu partida de Mistborn: Deckbuilding Game!",
+  "onboardingSkip": "Omitir",
+  "onboardingPrevious": "Anterior",
+  "onboardingNext": "Siguiente",
+  "onboardingStart": "Comenzar",
+  "errorMessage": "Error: {details}",
+  "customBadge": "Personalizado",
+  "settingsTooltip": "Configuraci?n",
+  "difficultyLabel": "Dificultad",
+  "dominanceTrackLabel": "Dominance Track",
+  "rowLabel": "Fila",
+  "rowTotalSuffix": "/ 16",
+  "xValueLabel": "Valor X",
+  "dominanceUpButton": "Dominance Up",
+  "newGameButton": "Nueva Partida",
+  "currentEventTitle": "Evento Actual",
+  "gameOverTitle": "JUEGO TERMINADO",
+  "gameOverDescription": "El Lord Ruler ha triunfado.\n\nLos h?roes han sido derrotados y Luthadel ha ca?do bajo su dominio absoluto.",
+  "gameOverRetry": "Pulsa \"Nueva Partida\" para intentarlo de nuevo.",
+  "calmMistMessage": "La bruma permanece en calma... Por ahora.\n\nPulsa \"Dominance Up\" para desencadenar el pr?ximo evento.",
+  "xIncreasedMessage": "X se ha incrementado a {x}!",
+  "eventHistoryTitle": "Historial de Eventos",
+  "noEventsYetMessage": "Sin eventos a?n.\n\nA medida que avances en el Dominance Track,\nlos eventos aparecer?n aqu?.",
+  "historyRowMessage": "Fila {row} (X={x})",
+  "configPageTitle": "Configuraci?n de Eventos",
+  "importConfigButton": "Importar Configuraci?n",
+  "availableConfigsTitle": "Configuraciones Disponibles",
+  "noCustomConfigsMessage": "Aún no hay configuraciones personalizadas.",
+  "defaultConfigLabel": "Configuraci?n por defecto",
+  "customConfigLabel": "Configuraci?n personalizada",
+  "exportTooltip": "Exportar",
+  "deleteTooltip": "Eliminar",
+  "confirmDialogTitle": "Eliminar Configuraci?n",
+  "confirmDeleteMessage": "?Est?s seguro de que deseas eliminar \"{name}\"?",
+  "nameDialogTitle": "Nombre de la Configuraci?n",
+  "nameDialogHint": "Ingresa un nombre...",
+  "cancelButton": "Cancelar",
+  "saveButton": "Guardar",
+  "confirmButton": "Confirmar",
+  "configActivatedMessage": "Configuraci?n activada",
+  "configDeletedMessage": "Configuraci?n eliminada",
+  "configImportedMessage": "Configuraci?n \"{name}\" importada exitosamente",
+  "errorLoadingConfigs": "Error cargando configuraciones: {details}",
+  "errorImportingConfig": "Error importando archivo: {details}",
+  "errorExportingConfig": "Error exportando configuraci?n: {details}",
+  "errorActivatingConfig": "Error activando configuraci?n: {details}",
+  "errorDeletingConfig": "Error eliminando configuraci?n: {details}",
+  "errorGeneric": "Error: {details}",
+  "invalidJsonError": "Archivo JSON inv?lido: {details}",
+  "configMissingDifficultyError": "La configuraci?n debe tener al menos una dificultad",
+  "configMissingEventsError": "La configuraci?n debe tener al menos un evento",
+  "deleteDefaultConfigError": "No se puede eliminar la configuraci?n por defecto",
+  "languageSectionTitle": "Idioma",
+  "languageAutoOption": "Autom?tico (idioma del dispositivo)",
+  "languageSpanishOption": "Espa?ol",
+  "languageEnglishOption": "Ingl?s",
+  "languageDutchOption": "Neerland?s",
+  "shareConfigMessage": "Configuraci?n de Mistborn Dominance: {name}",
+  "@errorMessage": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "@xIncreasedMessage": {
+    "placeholders": {
+      "x": {}
+    }
+  },
+  "@historyRowMessage": {
+    "placeholders": {
+      "row": {},
+      "x": {}
+    }
+  },
+  "@confirmDeleteMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "@configImportedMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "@errorLoadingConfigs": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "@errorImportingConfig": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "@errorExportingConfig": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "@errorActivatingConfig": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "@errorDeletingConfig": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "@errorGeneric": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "@invalidJsonError": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "@shareConfigMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "builtInConfigLabel": "Configuraci?n integrada",
+  "trackIntroName": "Intro",
+  "trackStandardAName": "Standard A",
+  "trackStandardBName": "Standard B",
+  "trackHardAName": "Hard A",
+  "trackHardBName": "Hard B",
+  "trackExtremeName": "Extreme"
+}

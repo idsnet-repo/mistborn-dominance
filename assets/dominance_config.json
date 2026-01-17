@@ -1,6 +1,6 @@
 {
   "events": [
-     {
+    {
       "id": "normal_r01_e01_damage_all_3",
       "text": "Cada jugador sufre 3 de daño.",
       "tags": [
@@ -26,7 +26,7 @@
     },
     {
       "id": "normal_r01_e02_discard_1",
-      "text": "El Lord Legislador exige tributo: cada jugador descarta 1 carta de su mano.",
+      "text": "El Lord Ruler exige tributo: cada jugador descarta 1 carta de su mano.",
       "tags": [
         "discard",
         "hand"
@@ -57,7 +57,7 @@
       ],
       "source": "custom",
       "weight": 1,
-      "maxTimesPerGame" : 1,
+      "maxTimesPerGame": 1,
       "dominance": 2
     },
     {
@@ -69,7 +69,7 @@
       ],
       "source": "custom",
       "weight": 2,
-      "maxTimesPerGame" : 1,
+      "maxTimesPerGame": 1,
       "dominance": 2
     },
     {
@@ -93,7 +93,7 @@
       "weight": 2,
       "dominance": 3
     },
-      {
+    {
       "id": "normal_r03_e01_damage_x_all",
       "text": "El jugador con menos puntos de Vida sufre 5 de daño.",
       "tags": [
@@ -238,7 +238,7 @@
       ],
       "source": "custom",
       "weight": 2,
-      "maxTimesPerGame" : 1,
+      "maxTimesPerGame": 1,
       "dominance": 5
     },
     {
@@ -276,7 +276,7 @@
     },
     {
       "id": "normal_r07_e02_lock_one_metal_next_turn",
-      "text": "El Lord Regitrados te corrompe: Elige 1 metal de tu reserva. No podrás quemar ese metal hasta el final del juego.",
+      "text": "El Lord Ruler te corrompe: Elige 1 metal de tu reserva. No podrás quemar ese metal hasta el final del juego.",
       "tags": [
         "metals",
         "restriction"
@@ -482,7 +482,7 @@
     },
     {
       "id": "normal_r12_e01_damage_x_all_strong",
-      "text": "El poder del Lord Legislador crece: cada jugador recibe {X} de daño.",
+      "text": "El poder del Lord Ruler crece: cada jugador recibe {X} de daño.",
       "tags": [
         "damage"
       ],
@@ -583,7 +583,7 @@
     },
     {
       "id": "normal_r14_e02_permanent_lose_one_metal_used_this_turn",
-      "text": "El Lord Legislador marca tu espíritu: elige 1 metal que hayas quemado este turno. No podrás volver a quemar ese metal durante toda la partida.",
+      "text": "El Lord Ruler marca tu espíritu: elige 1 metal que hayas quemado este turno. No podrás volver a quemar ese metal durante toda la partida.",
       "tags": [
         "metals",
         "permanent_penalty"
@@ -620,7 +620,7 @@
     },
     {
       "id": "normal_r15_e01_big_damage_x_all",
-      "text": "La voluntad del Lord Legislador aplasta toda resistencia: cada jugador recibe {X} de daño.",
+      "text": "La voluntad del Lord Ruler aplasta toda resistencia: cada jugador recibe {X} de daño.",
       "tags": [
         "damage"
       ],
@@ -631,7 +631,7 @@
     },
     {
       "id": "normal_r15_e02_permanent_lose_one_metal_from_reserve",
-      "text": "El Lord Legislador ha extirpado tu capacidad de quemar un metal: elige 1 metal de tu reserva. No podrás volver a quemar ese metal durante toda la partida.",
+      "text": "El Lord Ruler ha extirpado tu capacidad de quemar un metal: elige 1 metal de tu reserva. No podrás volver a quemar ese metal durante toda la partida.",
       "tags": [
         "metals",
         "permanent_penalty"
@@ -677,7 +677,7 @@
     },
     {
       "id": "normal_r16_e02_permanent_lose_one_metal_used_this_round",
-      "text": "El Lord Legislador arranca parte de tu alma: elige 2 metal que hayas quemado en esta ronda. No podrás volver a quemar ese metal durante toda la partida.",
+      "text": "El Lord Ruler arranca parte de tu alma: elige 2 metal que hayas quemado en esta ronda. No podrás volver a quemar ese metal durante toda la partida.",
       "tags": [
         "metals",
         "permanent_penalty"

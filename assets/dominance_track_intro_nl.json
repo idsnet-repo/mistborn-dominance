@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "id": "intro_x01_01",
+      "text": "Geen effect.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x01_02",
+      "text": "Elke speler Flare een metaal of incasseert 3.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x01_03",
+      "text": "Elke speler incasseert 3.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x02_01",
+      "text": "De speler met de meeste Levenspunten incasseert 4.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x02_02",
+      "text": "Elke speler moet Ã©Ã©n Bondgenoot naar keuze verslaan.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x02_03",
+      "text": "De speler met de minste Levenspunten incasseert 3.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x02_04",
+      "text": "Elke speler mag 4 incasseren. Indien zij dit doen, trekken zij 2 kaarten.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x03_01",
+      "text": "Versla de Bondgenoot met de hoogste kosten van elke speler.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x03_02",
+      "text": "Elke speler mag een willekeurig aantal metalen Flare, en incasseert vervolgens 3 voor elk niet-Flared metaal.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x03_03",
+      "text": "De speler met de meeste Levenspunten incasseert 6.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x04_01",
+      "text": "Spelers incasseren gezamenlijk 4, gelijk aan het aantal spelers vermenigvuldigd met 4.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x04_02",
+      "text": "Voor elke Bondgenoot die zij hebben, moet elke speler de Bondgenoot verslaan of 3 incasseren.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x04_03",
+      "text": "Elke speler incasseert 5 en krijgt vervolgens een Atium-token.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x05_01",
+      "text": "De Nevels Stijgen! Elke speler ververst alle metalen.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x05_02",
+      "text": "Elke speler incasseert 7.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "intro_x05_03",
+      "text": "Extra Dominance brengt elke speler 10 schade toe.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "intro",
+      "name": "Intro",
+      "xCurve": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5
+      ]
+    }
+  ]
+}

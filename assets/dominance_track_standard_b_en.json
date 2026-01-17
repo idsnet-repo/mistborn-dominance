@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "id": "standard_b_x01_01",
+      "text": "No effect.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x01_02",
+      "text": "Each player Flares a metal or takes 3.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x02_01",
+      "text": "Each player takes 4.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x02_02",
+      "text": "Each player takes 3 for each Adversary in front of them.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x02_03",
+      "text": "Clear all black cubes on Adversary shields.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x03_01",
+      "text": "Each player may take 3. If they do, they gain 2 boxings.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x03_02",
+      "text": "Each player defeats an Ally for each Adversary in front of them.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x03_03",
+      "text": "Defeat each player's highest cost Ally.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x03_04",
+      "text": "In turn order, each player must choose a defeated Adversary, if possible, and put it into play in front of them.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x04_01",
+      "text": "Each player takes 6.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x04_02",
+      "text": "Each player takes 3 for each Adversary in front of them.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x05_01",
+      "text": "Each player draws 2 cards then discards 2 cards.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x06_01",
+      "text": "Clear all black cubes on Adversary shields.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x06_02",
+      "text": "The Mists Rise! Each player refreshes all metals and gains an Atium token.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x06_03",
+      "text": "Each player takes 10.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x06_04",
+      "text": "Additional Dominance does 10 to each player.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "standard_b",
+      "name": "Standard B",
+      "xCurve": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6
+      ]
+    }
+  ]
+}

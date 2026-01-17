@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "id": "extreme_x02_01",
+      "text": "Each player takes 2.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x03_01",
+      "text": "Each player takes 3 and must defeat an Ally of their choice.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x03_02",
+      "text": "Each player takes 3.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x04_01",
+      "text": "Each player must take 4 and defeat an Ally of their choice.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x04_02",
+      "text": "Each player takes 4.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x05_01",
+      "text": "Each player takes 5.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x05_02",
+      "text": "Each player must take 5 and defeat an Ally of their choice.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x06_01",
+      "text": "Each player takes 6.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x06_02",
+      "text": "Each player takes 6.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x07_01",
+      "text": "Each player must take 7 and defeat an Ally of their choice.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x07_02",
+      "text": "Each player takes 7.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x08_01",
+      "text": "Each player takes 8.",
+      "dominance": 8,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x08_02",
+      "text": "Each player must take 8 and defeat an Ally of their choice.",
+      "dominance": 8,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x09_01",
+      "text": "The Mists Rise! All defeated players may come back to life with 16 health.",
+      "dominance": 9,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x10_01",
+      "text": "Each player takes 10.",
+      "dominance": 10,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x10_02",
+      "text": "Additional Dominance does 15 to each player.",
+      "dominance": 10,
+      "source": "print_play",
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "extreme",
+      "name": "Extreme",
+      "xCurve": [
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8,
+        9,
+        10
+      ]
+    }
+  ]
+}
