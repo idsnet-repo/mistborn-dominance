@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:share_plus/share_plus.dart';
+import '../l10n/app_localizations.dart';
 import 'dart:convert';
 import 'dart:io';
 import '../services/config_manager.dart';
 import '../domain/model.dart';
+import '../main.dart';
 
 class ConfigPage extends StatefulWidget {
   const ConfigPage({super.key});
@@ -15,7 +17,6 @@ class ConfigPage extends StatefulWidget {
 
 class _ConfigPageState extends State<ConfigPage> {
   List<ConfigInfo> _configs = [];
-  String? _activeConfigId;
   bool _loading = true;
 
   @override
@@ -27,22 +28,69 @@ class _ConfigPageState extends State<ConfigPage> {
   Future<void> _loadConfigs() async {
     try {
       final configs = await ConfigManager.getAvailableConfigs();
-      final activeId = await ConfigManager.getActiveConfigId();
       
       setState(() {
-        _configs = configs;
-        _activeConfigId = activeId;
+        _configs = configs.where((c) => !c.isDefault && !c.isBuiltIn).toList();
         _loading = false;
       });
     } catch (e) {
       setState(() {
         _loading = false;
       });
-      _showError('Error cargando configuraciones: $e');
+      final l10n = AppLocalizations.of(context)!;
+      _showError(l10n.errorLoadingConfigs(details: _formatConfigError(e, l10n)));
+    }
+  }
+
+  String _formatConfigError(Object error, AppLocalizations l10n) {
+    if (error is ConfigException) {
+      switch (error.code) {
+        case ConfigManager.errorInvalidJson:
+          return l10n.invalidJsonError(details: error.details ?? '');
+        case ConfigManager.errorMissingDifficulties:
+          return l10n.configMissingDifficultyError;
+        case ConfigManager.errorMissingEvents:
+          return l10n.configMissingEventsError;
+        case ConfigManager.errorDeleteDefault:
+          return l10n.deleteDefaultConfigError;
+        default:
+          return error.details ?? error.code;
+      }
+    }
+    return error.toString();
+  }
+
+  String _configDisplayName(ConfigInfo config, AppLocalizations l10n) {
+    if (config.isDefault) {
+      return l10n.defaultConfigLabel;
+    }
+    if (config.isBuiltIn) {
+      return _builtInDisplayName(config.id, l10n);
+    }
+    return config.name;
+  }
+
+  String _builtInDisplayName(String configId, AppLocalizations l10n) {
+    switch (configId) {
+      case 'intro':
+        return l10n.trackIntroName;
+      case 'standard_a':
+        return l10n.trackStandardAName;
+      case 'standard_b':
+        return l10n.trackStandardBName;
+      case 'hard_a':
+        return l10n.trackHardAName;
+      case 'hard_b':
+        return l10n.trackHardBName;
+      case 'extreme':
+        return l10n.trackExtremeName;
+      default:
+        return configId;
     }
   }
 
   Future<void> _importConfig() async {
+    final l10n = AppLocalizations.of(context)!;
     try {
       FilePickerResult? result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
@@ -55,85 +103,84 @@ class _ConfigPageState extends State<ConfigPage> {
         
         // Validar JSON
         final jsonData = json.decode(content);
-        GameConfig.fromJson(jsonData); // Validación
+        GameConfig.fromJson(jsonData);
         
         // Mostrar diálogo para nombre
         final name = await _showNameDialog();
         if (name != null && name.isNotEmpty) {
           await ConfigManager.saveConfig(name, content);
           _loadConfigs();
-          _showSuccess('Configuración "$name" importada exitosamente');
+          _showSuccess(l10n.configImportedMessage(name: name));
         }
       }
     } catch (e) {
-      _showError('Error importando archivo: $e');
+      _showError(l10n.errorImportingConfig(details: _formatConfigError(e, l10n)));
     }
   }
 
   Future<void> _exportConfig(ConfigInfo config) async {
+    final l10n = AppLocalizations.of(context)!;
     try {
-      final content = await ConfigManager.getConfigContent(config.id);
+      final content = await ConfigManager.getConfigContent(
+        config.id,
+        locale: Localizations.localeOf(context),
+      );
+      final displayName = _configDisplayName(config, l10n);
+      final exportName = displayName.replaceAll(' ', '_');
       final file = XFile.fromData(
         utf8.encode(content),
-        name: '${config.name}.json',
+        name: '$exportName.json',
         mimeType: 'application/json',
       );
       
-      await Share.shareXFiles([file], text: 'Configuración de Mistborn Dominance: ${config.name}');
+      await Share.shareXFiles(
+        [file],
+        text: l10n.shareConfigMessage(name: displayName),
+      );
     } catch (e) {
-      _showError('Error exportando configuración: $e');
-    }
-  }
-
-  Future<void> _setActiveConfig(String configId) async {
-    try {
-      await ConfigManager.setActiveConfig(configId);
-      setState(() {
-        _activeConfigId = configId;
-      });
-      _showSuccess('Configuración activada');
-    } catch (e) {
-      _showError('Error activando configuración: $e');
+      _showError(l10n.errorExportingConfig(details: _formatConfigError(e, l10n)));
     }
   }
 
   Future<void> _deleteConfig(ConfigInfo config) async {
+    final l10n = AppLocalizations.of(context)!;
     final confirmed = await _showConfirmDialog(
-      'Eliminar Configuración',
-      '¿Estás seguro de que deseas eliminar "${config.name}"?',
+      l10n.confirmDialogTitle,
+      l10n.confirmDeleteMessage(name: config.name),
     );
     
     if (confirmed) {
       try {
         await ConfigManager.deleteConfig(config.id);
         _loadConfigs();
-        _showSuccess('Configuración eliminada');
+        _showSuccess(l10n.configDeletedMessage);
       } catch (e) {
-        _showError('Error eliminando configuración: $e');
+        _showError(l10n.errorDeletingConfig(details: _formatConfigError(e, l10n)));
       }
     }
   }
 
   Future<String?> _showNameDialog() async {
     String? name;
+    final l10n = AppLocalizations.of(context)!;
     return showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Nombre de la Configuración'),
+        title: Text(l10n.nameDialogTitle),
         content: TextField(
           onChanged: (value) => name = value,
-          decoration: const InputDecoration(
-            hintText: 'Ingresa un nombre...',
+          decoration: InputDecoration(
+            hintText: l10n.nameDialogHint,
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancelar'),
+            child: Text(l10n.cancelButton),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, name),
-            child: const Text('Guardar'),
+            child: Text(l10n.saveButton),
           ),
         ],
       ),
@@ -141,6 +188,7 @@ class _ConfigPageState extends State<ConfigPage> {
   }
 
   Future<bool> _showConfirmDialog(String title, String message) async {
+    final l10n = AppLocalizations.of(context)!;
     return await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -149,11 +197,11 @@ class _ConfigPageState extends State<ConfigPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancelar'),
+            child: Text(l10n.cancelButton),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Confirmar'),
+            child: Text(l10n.confirmButton),
           ),
         ],
       ),
@@ -198,9 +246,20 @@ class _ConfigPageState extends State<ConfigPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final appState = MistbornApp.of(context);
+    final localeOverride = appState?.localeOverride;
+    final supportedLocaleCodes = AppLocalizations.supportedLocales
+        .map((locale) => locale.languageCode)
+        .toSet();
+    final selectedLocale = (localeOverride != null &&
+            supportedLocaleCodes.contains(localeOverride.languageCode))
+        ? localeOverride
+        : null;
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Configuración de Eventos'),
+        title: Text(l10n.configPageTitle),
         backgroundColor: const Color(0xFF424242),
       ),
       backgroundColor: const Color(0xFF121212),
@@ -217,18 +276,81 @@ class _ConfigPageState extends State<ConfigPage> {
                     child: ElevatedButton.icon(
                       onPressed: _importConfig,
                       icon: const Icon(Icons.file_upload),
-                      label: const Text('Importar Configuración'),
+                      label: Text(l10n.importConfigButton),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFFB71C1C),
                       ),
                     ),
                   ),
+                  const SizedBox(height: 16),
+
+                  // Selector de idioma
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF2C2C2C),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: const Color(0xFF2F4F4F), width: 1),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.languageSectionTitle,
+                          style: const TextStyle(
+                            color: Color(0xFFFFB300),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        DropdownButtonHideUnderline(
+                          child: DropdownButton<Locale?>(
+                            value: selectedLocale,
+                            dropdownColor: const Color(0xFF2C2C2C),
+                            style: const TextStyle(
+                              color: Colors.white70,
+                              fontSize: 16,
+                            ),
+                            icon: const Icon(
+                              Icons.arrow_drop_down,
+                              color: Color(0xFFFFB300),
+                            ),
+                            items: [
+                              DropdownMenuItem(
+                                value: null,
+                                child: Text(l10n.languageAutoOption),
+                              ),
+                              DropdownMenuItem(
+                                value: const Locale('es'),
+                                child: Text(l10n.languageSpanishOption),
+                              ),
+                              DropdownMenuItem(
+                                value: const Locale('en'),
+                                child: Text(l10n.languageEnglishOption),
+                              ),
+                              DropdownMenuItem(
+                                value: const Locale('nl'),
+                                child: Text(l10n.languageDutchOption),
+                              ),
+                            ],
+                            onChanged: (locale) async {
+                              await appState?.setLocaleOverride(locale);
+                              if (mounted) {
+                                setState(() {});
+                              }
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 24),
                   
                   // Título
-                  const Text(
-                    'Configuraciones Disponibles',
-                    style: TextStyle(
+                  Text(
+                    l10n.availableConfigsTitle,
+                    style: const TextStyle(
                       color: Color(0xFFFFB300),
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -238,52 +360,61 @@ class _ConfigPageState extends State<ConfigPage> {
                   
                   // Lista de configuraciones
                   Expanded(
-                    child: ListView.builder(
-                      itemCount: _configs.length,
-                      itemBuilder: (context, index) {
-                        final config = _configs[index];
-                        final isActive = config.id == _activeConfigId;
-                        
-                        return Card(
-                          color: const Color(0xFF424242),
-                          margin: const EdgeInsets.only(bottom: 8),
-                          child: ListTile(
-                            leading: Icon(
-                              isActive ? Icons.check_circle : Icons.radio_button_unchecked,
-                              color: isActive ? const Color(0xFFFFB300) : const Color(0xFF78909C),
-                            ),
-                            title: Text(
-                              config.name,
-                              style: TextStyle(
-                                color: isActive ? const Color(0xFFFFB300) : Colors.white,
-                                fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+                    child: _configs.isEmpty
+                        ? Center(
+                            child: Text(
+                              l10n.noCustomConfigsMessage,
+                              style: const TextStyle(
+                                color: Colors.white54,
+                                fontSize: 14,
+                                fontStyle: FontStyle.italic,
                               ),
+                              textAlign: TextAlign.center,
                             ),
-                            subtitle: Text(
-                              config.isDefault ? 'Configuración por defecto' : 'Configuración personalizada',
-                              style: const TextStyle(color: Colors.grey),
-                            ),
-                            trailing: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                IconButton(
-                                  onPressed: () => _exportConfig(config),
-                                  icon: const Icon(Icons.share, color: Colors.blue),
-                                  tooltip: 'Exportar',
-                                ),
-                                if (!config.isDefault)
-                                  IconButton(
-                                    onPressed: () => _deleteConfig(config),
-                                    icon: const Icon(Icons.delete, color: Colors.red),
-                                    tooltip: 'Eliminar',
+                          )
+                        : ListView.builder(
+                            itemCount: _configs.length,
+                            itemBuilder: (context, index) {
+                              final config = _configs[index];
+
+                              return Card(
+                                color: const Color(0xFF424242),
+                                margin: const EdgeInsets.only(bottom: 8),
+                                child: ListTile(
+                                  leading: const Icon(
+                                    Icons.description,
+                                    color: Color(0xFFFFB300),
                                   ),
-                              ],
-                            ),
-                            onTap: isActive ? null : () => _setActiveConfig(config.id),
+                                  title: Text(
+                                    _configDisplayName(config, l10n),
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.normal,
+                                    ),
+                                  ),
+                                  subtitle: Text(
+                                    l10n.customConfigLabel,
+                                    style: const TextStyle(color: Colors.grey),
+                                  ),
+                                  trailing: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      IconButton(
+                                        onPressed: () => _exportConfig(config),
+                                        icon: const Icon(Icons.share, color: Colors.blue),
+                                        tooltip: l10n.exportTooltip,
+                                      ),
+                                      IconButton(
+                                        onPressed: () => _deleteConfig(config),
+                                        icon: const Icon(Icons.delete, color: Colors.red),
+                                        tooltip: l10n.deleteTooltip,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
                           ),
-                        );
-                      },
-                    ),
                   ),
                 ],
               ),

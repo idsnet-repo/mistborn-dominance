@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "id": "hard_a_x01_01",
+      "text": "Sin efecto.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x01_02",
+      "text": "Cada jugador Flare un metal o recibe 4.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x02_01",
+      "text": "Cada jugador recibe 5.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x02_02",
+      "text": "Cada jugador debe Flare un metal o derrotar a un Aliado. Completa este efecto dos veces.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x03_01",
+      "text": "El jugador activo debe Flare 2 metales o robar otra carta de Lord Ruler.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x04_01",
+      "text": "Cada jugador puede recibir 6. Si lo hace, puede refrescar hasta 2 metales.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x04_02",
+      "text": "Cada jugador gana 2 cartas aleatorias del mazo de mercado, luego recibe daÃ±o igual al doble del coste de la carta mÃ¡s cara.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x04_03",
+      "text": "Por cada Adversario que tenga un jugador, debe Flare un metal o derrotar a un Aliado.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x05_01",
+      "text": "Cada jugador recibe 3 por cada uno de sus metales Flared.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x06_01",
+      "text": "En orden de turno, cada jugador debe aÃ±adir 2 cartas de FinanciaciÃ³n eliminadas a la parte superior de su mazo, o recibir 4.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x06_02",
+      "text": "Cada jugador roba 1 carta y luego descarta 2 cartas.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x07_01",
+      "text": "Cada jugador debe Flare 2 metales o descartar la carta mÃ¡s cara de su mano.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x07_02",
+      "text": "Cada jugador recibe 3 por cada uno de sus metales Flared.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x08_01",
+      "text": "Â¡Las Brumas se Alzan! Cada jugador refresca todos los metales y puede eliminar cualquier nÃºmero de cartas de su mano, luego roba hasta tener 5.",
+      "dominance": 8,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x08_02",
+      "text": "Cada jugador recibe 10.",
+      "dominance": 8,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_a_x08_03",
+      "text": "Dominance adicional hace 10 a cada jugador.",
+      "dominance": 8,
+      "source": "print_play",
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "hard_a",
+      "name": "Hard A",
+      "xCurve": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8
+      ]
+    }
+  ]
+}

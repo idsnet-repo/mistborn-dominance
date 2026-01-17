@@ -1,5 +1,6 @@
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 import '../domain/model.dart';
 import '../domain/dominance_engine.dart';
 import '../services/config_loader.dart';
@@ -30,6 +31,8 @@ class _HomePageState extends State<HomePage> {
   DominanceEngine? _engine;
 
   DifficultyConfig? _selectedDifficulty;
+  List<ConfigInfo> _configs = [];
+  String? _selectedConfigId;
   GameState? _gameState;
   EventConfig? _lastEvent;
   bool _xIncreased = false; // Rastrea si X se incrementó en el último evento
@@ -38,6 +41,7 @@ class _HomePageState extends State<HomePage> {
 
   bool _loading = true;
   String? _error;
+  Locale? _lastLocale;
 
   @override
   void initState() {
@@ -52,18 +56,38 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
-  Future<String> _getActiveConfigName() async {
+  Future<String> _getActiveConfigId() async {
     return await ConfigManager.getActiveConfigId();
   }
 
-  Future<void> _loadConfig() async {
+  Future<void> _loadConfig({bool preserveState = false, Locale? locale}) async {
     try {
-      final config = await loadGameConfig();
+      final configs = await ConfigManager.getAvailableConfigs();
+      final activeConfigId = await ConfigManager.getActiveConfigId();
+      final config = await loadGameConfig(locale: locale);
+      final previousState = _gameState;
+      final previousHistory = _eventHistory;
+      final previousLastEvent = _lastEvent;
+
       setState(() {
+        _configs = configs;
+        _selectedConfigId = activeConfigId;
         _config = config;
         _engine = DominanceEngine(config);
-        _selectedDifficulty = config.difficulties.first;
-        _gameState = GameState(difficulty: _selectedDifficulty!);
+        if (preserveState && previousState != null) {
+          final difficulty = config.findDifficulty(previousState.difficulty.id) ??
+              config.difficulties.first;
+          _selectedDifficulty = difficulty;
+          _gameState = previousState.copyWith(difficulty: difficulty);
+          _lastEvent = _mapEvent(previousLastEvent, config);
+          _eventHistory = _mapHistory(previousHistory, config);
+        } else {
+          _selectedDifficulty = config.difficulties.first;
+          _gameState = GameState(difficulty: _selectedDifficulty!);
+          _eventHistory = [];
+          _lastEvent = null;
+          _xIncreased = false;
+        }
         _loading = false;
       });
     } catch (e) {
@@ -74,14 +98,12 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  void _onDifficultyChanged(DifficultyConfig newDiff) {
+  Future<void> _onConfigChanged(ConfigInfo newConfig) async {
+    await ConfigManager.setActiveConfig(newConfig.id);
     setState(() {
-      _selectedDifficulty = newDiff;
-      _gameState = GameState(difficulty: newDiff);
-      _lastEvent = null;
-      _eventHistory = [];
-      _xIncreased = false;
+      _selectedConfigId = newConfig.id;
     });
+    _loadConfig(locale: Localizations.localeOf(context));
   }
 
   void _onDominanceUp() {
@@ -118,6 +140,66 @@ class _HomePageState extends State<HomePage> {
       _eventHistory = [];
       _xIncreased = false;
     });
+  }
+
+  String _configDisplayName(ConfigInfo config, AppLocalizations l10n) {
+    if (config.isDefault) {
+      return l10n.defaultConfigLabel;
+    }
+    if (config.isBuiltIn) {
+      return _builtInDisplayName(config.id, l10n);
+    }
+    return config.name;
+  }
+
+  String _builtInDisplayName(String configId, AppLocalizations l10n) {
+    switch (configId) {
+      case 'intro':
+        return l10n.trackIntroName;
+      case 'standard_a':
+        return l10n.trackStandardAName;
+      case 'standard_b':
+        return l10n.trackStandardBName;
+      case 'hard_a':
+        return l10n.trackHardAName;
+      case 'hard_b':
+        return l10n.trackHardBName;
+      case 'extreme':
+        return l10n.trackExtremeName;
+      default:
+        return configId;
+    }
+  }
+
+  EventConfig? _mapEvent(EventConfig? event, GameConfig config) {
+    if (event == null) return null;
+    return config.events.firstWhere(
+      (e) => e.id == event.id,
+      orElse: () => event,
+    );
+  }
+
+  List<EventLogEntry> _mapHistory(List<EventLogEntry> history, GameConfig config) {
+    if (history.isEmpty) return [];
+    return history
+        .map(
+          (entry) => EventLogEntry(
+            row: entry.row,
+            x: entry.x,
+            event: _mapEvent(entry.event, config) ?? entry.event,
+          ),
+        )
+        .toList();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final locale = Localizations.localeOf(context);
+    if (_lastLocale?.languageCode != locale.languageCode) {
+      _lastLocale = locale;
+      _loadConfig(preserveState: true, locale: locale);
+    }
   }
 
   BoxDecoration _buildMistbornGradient() {
@@ -182,6 +264,8 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     if (_loading) {
       return Scaffold(
         body: Container(
@@ -201,7 +285,7 @@ class _HomePageState extends State<HomePage> {
           decoration: _buildMistbornGradient(),
           child: Center(
             child: Text(
-              'Error: $_error',
+              l10n.errorMessage(details: _error ?? ''),
               style: const TextStyle(color: Colors.white70),
             ),
           ),
@@ -212,6 +296,12 @@ class _HomePageState extends State<HomePage> {
     final state = _gameState!;
     final x = state.currentX;
     final row = state.currentRow;
+    final currentConfig = _configs
+        .cast<ConfigInfo?>()
+        .firstWhere(
+          (config) => config?.id == _selectedConfigId,
+          orElse: () => _configs.isNotEmpty ? _configs.first : null,
+        );
 
     return SafeArea(
       child: Scaffold(
@@ -225,7 +315,7 @@ class _HomePageState extends State<HomePage> {
               ),
               const SizedBox(width: 8),
               Text(
-                'Mistborn Dominance',
+                l10n.appTitle,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: MediaQuery.of(context).size.width * 0.05,
@@ -235,9 +325,10 @@ class _HomePageState extends State<HomePage> {
           ),
           actions: [
             FutureBuilder<String>(
-              future: _getActiveConfigName(),
+              future: _getActiveConfigId(),
               builder: (context, snapshot) {
-                if (snapshot.hasData && snapshot.data != 'default') {
+                if (snapshot.hasData &&
+                    ConfigManager.isCustomConfigId(snapshot.data!)) {
                   return Container(
                     margin: const EdgeInsets.only(right: 8),
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -247,7 +338,7 @@ class _HomePageState extends State<HomePage> {
                       border: Border.all(color: const Color(0xFFFFB300), width: 1),
                     ),
                     child: Text(
-                      'Custom',
+                      l10n.customBadge,
                       style: TextStyle(
                         color: const Color(0xFFFFB300),
                         fontSize: 10,
@@ -269,14 +360,14 @@ class _HomePageState extends State<HomePage> {
                 // Solo recargar si cambió la configuración
                 final newConfigId = await ConfigManager.getActiveConfigId();
                 if (currentConfigId != newConfigId) {
-                  _loadConfig();
+                  _loadConfig(locale: Localizations.localeOf(context));
                 }
               },
               icon: const Icon(
                 Icons.settings,
                 color: Color(0xFFFFB300),
               ),
-              tooltip: 'Configuración',
+              tooltip: l10n.settingsTooltip,
             ),
           ],
         ),
@@ -288,7 +379,7 @@ class _HomePageState extends State<HomePage> {
               child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-              // Selector de dificultad con estilo Mistborn
+              // Selector de Dominance Track con estilo Mistborn
               Container(
                 padding: EdgeInsets.all(MediaQuery.of(context).size.width * 0.04),
                 decoration: BoxDecoration(
@@ -318,7 +409,7 @@ class _HomePageState extends State<HomePage> {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          'Dificultad',
+                          l10n.dominanceTrackLabel,
                           style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             color: const Color(0xFFFFB300),
                             fontWeight: FontWeight.bold,
@@ -339,8 +430,8 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                       child: DropdownButtonHideUnderline(
-                        child: DropdownButton<DifficultyConfig>(
-                          value: _selectedDifficulty,
+                        child: DropdownButton<ConfigInfo>(
+                          value: currentConfig,
                           dropdownColor: const Color(0xFF2C2C2C),
                           style: const TextStyle(
                             color: Colors.white70,
@@ -350,14 +441,14 @@ class _HomePageState extends State<HomePage> {
                             Icons.arrow_drop_down,
                             color: Color(0xFFFFB300),
                           ),
-                          items: _config!.difficulties.map((d) {
+                          items: _configs.map((config) {
                             return DropdownMenuItem(
-                              value: d,
-                              child: Text(d.name),
+                              value: config,
+                              child: Text(_configDisplayName(config, l10n)),
                             );
                           }).toList(),
-                          onChanged: (d) {
-                            if (d != null) _onDifficultyChanged(d);
+                          onChanged: (config) {
+                            if (config != null) _onConfigChanged(config);
                           },
                         ),
                       ),
@@ -406,7 +497,7 @@ class _HomePageState extends State<HomePage> {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          'Dominance Track',
+                          l10n.dominanceTrackLabel,
                           style: Theme.of(context).textTheme.titleLarge?.copyWith(
                             color: const Color(0xFFFFB300),
                             fontWeight: FontWeight.bold,
@@ -449,9 +540,9 @@ class _HomePageState extends State<HomePage> {
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
                         _buildStatCard(
-                          'Fila',
+                          l10n.rowLabel,
                           row == 0 ? '-' : row.toString(),
-                          '/ 16',
+                          l10n.rowTotalSuffix,
                           Icons.layers,
                         ),
                         Container(
@@ -460,7 +551,7 @@ class _HomePageState extends State<HomePage> {
                           color: const Color(0xFF2F4F4F),
                         ),
                         _buildStatCard(
-                          'Valor X',
+                          l10n.xValueLabel,
                           x?.toString() ?? '-',
                           '',
                           Icons.close,
@@ -488,7 +579,7 @@ class _HomePageState extends State<HomePage> {
                             size: 24,
                           ),
                           label: Text(
-                            'Dominance Up',
+                            l10n.dominanceUpButton,
                             style: TextStyle(
                               fontSize: MediaQuery.of(context).size.width * 0.032,
                               fontWeight: FontWeight.bold,
@@ -514,7 +605,7 @@ class _HomePageState extends State<HomePage> {
                             size: 24,
                           ),
                           label: Text(
-                            'Nueva Partida',
+                            l10n.newGameButton,
                             style: TextStyle(
                               fontSize: MediaQuery.of(context).size.width * 0.032,
                               fontWeight: FontWeight.bold,
@@ -576,7 +667,7 @@ class _HomePageState extends State<HomePage> {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          'Evento Actual',
+                          l10n.currentEventTitle,
                           style: TextStyle(
                             color: _lastEvent != null 
                                 ? const Color(0xFFFFB300) 
@@ -610,9 +701,9 @@ class _HomePageState extends State<HomePage> {
                               size: 32,
                             ),
                             const SizedBox(height: 12),
-                            const Text(
-                              '🏴‍☠️ JUEGO TERMINADO 🏴‍☠️',
-                              style: TextStyle(
+                            Text(
+                              l10n.gameOverTitle,
+                              style: const TextStyle(
                                 color: Color(0xFFB71C1C),
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -620,9 +711,9 @@ class _HomePageState extends State<HomePage> {
                               textAlign: TextAlign.center,
                             ),
                             const SizedBox(height: 8),
-                            const Text(
-                              'El Lord Legislador ha triunfado.\n\nLos héroes han sido derrotados y Luthadel ha caído bajo su dominio absoluto.',
-                              style: TextStyle(
+                            Text(
+                              l10n.gameOverDescription,
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 16,
                                 height: 1.6,
@@ -631,9 +722,9 @@ class _HomePageState extends State<HomePage> {
                               textAlign: TextAlign.center,
                             ),
                             const SizedBox(height: 12),
-                            const Text(
-                              'Pulsa "Nueva Partida" para intentarlo de nuevo.',
-                              style: TextStyle(
+                            Text(
+                              l10n.gameOverRetry,
+                              style: const TextStyle(
                                 color: Colors.white70,
                                 fontSize: 14,
                                 fontStyle: FontStyle.italic,
@@ -655,8 +746,8 @@ class _HomePageState extends State<HomePage> {
                             width: 1,
                           ),
                         ),
-                        child: const Text(
-                          'La bruma permanece en calma... Por ahora.\n\nPulsa "Dominance Up" para desencadenar el próximo evento.',
+                        child: Text(
+                          l10n.calmMistMessage,
                           style: TextStyle(
                             color: Colors.white54,
                             fontSize: 14,
@@ -696,7 +787,7 @@ class _HomePageState extends State<HomePage> {
                                   ),
                                 ),
                                 child: Text(
-                                  '📈 X se ha incrementado a ${x ?? 0}!',
+                                  l10n.xIncreasedMessage(x: x ?? 0),
                                   style: const TextStyle(
                                     color: Color(0xFFFFB300),
                                     fontSize: 14,
@@ -734,7 +825,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Historial de Eventos',
+                    l10n.eventHistoryTitle,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: const Color(0xFFFFB300),
                       fontWeight: FontWeight.bold,
@@ -757,10 +848,10 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
                   child: _eventHistory.isEmpty
-                      ? const Center(
+                      ? Center(
                           child: Text(
-                            'Sin eventos aún.\n\nA medida que avances en el Dominance Track,\nlos eventos aparecerán aquí.',
-                            style: TextStyle(
+                            l10n.noEventsYetMessage,
+                            style: const TextStyle(
                               color: Colors.white54,
                               fontSize: 14,
                               fontStyle: FontStyle.italic,
@@ -788,7 +879,7 @@ class _HomePageState extends State<HomePage> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Fila ${entry.row} (X=${entry.x})',
+                                    l10n.historyRowMessage(row: entry.row, x: entry.x),
                                     style: const TextStyle(
                                       color: Color(0xFFFFB300),
                                       fontSize: 12,

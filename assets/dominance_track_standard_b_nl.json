@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "id": "standard_b_x01_01",
+      "text": "Geen effect.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x01_02",
+      "text": "Elke speler Flare een metaal of incasseert 3.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x02_01",
+      "text": "Elke speler incasseert 4.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x02_02",
+      "text": "Elke speler incasseert 3 voor elke Tegenstander voor zich.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x02_03",
+      "text": "Verwijder alle zwarte blokjes van de schilden van Tegenstanders.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x03_01",
+      "text": "Elke speler mag 3 incasseren. Indien zij dit doen, krijgen zij 2 boxings.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x03_02",
+      "text": "Elke speler verslaat een Bondgenoot voor elke Tegenstander voor zich.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x03_03",
+      "text": "Versla de Bondgenoot met de hoogste kosten van elke speler.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x03_04",
+      "text": "In beurtvolgorde moet elke speler een verslagen Tegenstander kiezen, indien mogelijk, en deze voor zich in het spel brengen.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x04_01",
+      "text": "Elke speler incasseert 6.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x04_02",
+      "text": "Elke speler incasseert 3 voor elke Tegenstander voor zich.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x05_01",
+      "text": "Elke speler trekt 2 kaarten en legt vervolgens 2 kaarten af.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x06_01",
+      "text": "Verwijder alle zwarte blokjes van de schilden van Tegenstanders.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x06_02",
+      "text": "De Nevels Stijgen! Elke speler ververst alle metalen en krijgt een Atium-token.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x06_03",
+      "text": "Elke speler incasseert 10.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_b_x06_04",
+      "text": "Extra Dominance brengt elke speler 10 schade toe.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "standard_b",
+      "name": "Standard B",
+      "xCurve": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "id": "standard_a_x01_01",
+      "text": "Sin efecto.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_a_x01_02",
+      "text": "Cada jugador Flare un metal o recibe 3.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_a_x02_01",
+      "text": "Cada jugador recibe 4.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_a_x02_02",
+      "text": "Cada jugador debe Flare un metal o derrotar a un Aliado. Completa este efecto dos veces.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_a_x02_03",
+      "text": "El jugador activo debe Flare un metal o robar otra carta de Lord Ruler.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_a_x03_01",
+      "text": "Cada jugador puede recibir 3. Si lo hacen, pueden refrescar hasta 2 metales.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_a_x03_02",
+      "text": "Cada jugador obtiene 2 cartas aleatorias del mazo de mercado, se queda con una y elimina la otra. Reciben daÃ±o igual al doble del coste de la carta conservada.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_a_x04_01",
+      "text": "Por cada Adversario frente a un jugador, este debe Flare un metal o derrotar a un Aliado.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_a_x04_02",
+      "text": "Cada jugador recibe 3 por cada uno de sus metales Flared.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_a_x05_01",
+      "text": "En orden de turno, cada jugador debe aÃ±adir una carta de FinanciaciÃ³n eliminada a la parte superior de su mazo o recibir 3.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_a_x05_02",
+      "text": "Cada jugador roba 2 cartas y luego descarta 2 cartas.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_a_x06_01",
+      "text": "El jugador activo debe Flare 2 metales o robar otra carta de Lord Ruler.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_a_x06_02",
+      "text": "Cada jugador recibe 3 por cada uno de sus metales Flared.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_a_x06_03",
+      "text": "Â¡Las Brumas se Elevan! Cada jugador refresca todos los metales y puede eliminar una carta de su pila de descartes.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_a_x06_04",
+      "text": "Cada jugador recibe 10.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "standard_a_x06_05",
+      "text": "Dominance adicional hace 10 a cada jugador.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "standard_a",
+      "name": "Standard A",
+      "xCurve": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6
+      ]
+    }
+  ]
+}

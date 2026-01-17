@@ -1,19 +1,32 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import '../domain/model.dart';
+
+class ConfigException implements Exception {
+  final String code;
+  final String? details;
+
+  const ConfigException(this.code, {this.details});
+
+  @override
+  String toString() => details ?? code;
+}
 
 class ConfigInfo {
   final String id;
   final String name;
   final bool isDefault;
+  final bool isBuiltIn;
   final DateTime? dateAdded;
 
   ConfigInfo({
     required this.id,
     required this.name,
     required this.isDefault,
+    this.isBuiltIn = false,
     this.dateAdded,
   });
 
@@ -21,6 +34,7 @@ class ConfigInfo {
     'id': id,
     'name': name,
     'isDefault': isDefault,
+    'isBuiltIn': isBuiltIn,
     'dateAdded': dateAdded?.toIso8601String(),
   };
 
@@ -28,6 +42,7 @@ class ConfigInfo {
     id: json['id'],
     name: json['name'],
     isDefault: json['isDefault'],
+    isBuiltIn: json['isBuiltIn'] ?? false,
     dateAdded: json['dateAdded'] != null ? DateTime.parse(json['dateAdded']) : null,
   );
 }
@@ -36,6 +51,59 @@ class ConfigManager {
   static const String _configsFileName = 'configs_info.json';
   static const String _activeConfigFileName = 'active_config.txt';
   static const String _defaultConfigId = 'default';
+  static const String errorInvalidJson = 'invalid_json';
+  static const String errorMissingDifficulties = 'missing_difficulties';
+  static const String errorMissingEvents = 'missing_events';
+  static const String errorDeleteDefault = 'delete_default';
+
+  static const List<Map<String, String>> _builtInConfigs = [
+    {'id': 'intro', 'assetBase': 'assets/dominance_track_intro'},
+    {'id': 'standard_a', 'assetBase': 'assets/dominance_track_standard_a'},
+    {'id': 'standard_b', 'assetBase': 'assets/dominance_track_standard_b'},
+    {'id': 'hard_a', 'assetBase': 'assets/dominance_track_hard_a'},
+    {'id': 'hard_b', 'assetBase': 'assets/dominance_track_hard_b'},
+    {'id': 'extreme', 'assetBase': 'assets/dominance_track_extreme'},
+  ];
+
+  static bool isBuiltInConfigId(String id) {
+    return _builtInConfigs.any((config) => config['id'] == id);
+  }
+
+  static bool isDefaultConfigId(String id) => id == _defaultConfigId;
+
+  static bool isCustomConfigId(String id) {
+    return !isDefaultConfigId(id) && !isBuiltInConfigId(id);
+  }
+
+  static String _defaultConfigAsset(Locale? locale) {
+    switch (locale?.languageCode) {
+      case 'en':
+        return 'assets/dominance_config_en.json';
+      case 'nl':
+        return 'assets/dominance_config_nl.json';
+      default:
+        return 'assets/dominance_config.json';
+    }
+  }
+
+  static String _builtInConfigAsset(String configId, Locale? locale) {
+    final entry = _builtInConfigs.firstWhere(
+      (config) => config['id'] == configId,
+      orElse: () => {},
+    );
+    final base = entry['assetBase'];
+    if (base == null) {
+      return _defaultConfigAsset(locale);
+    }
+    switch (locale?.languageCode) {
+      case 'en':
+        return '${base}_en.json';
+      case 'nl':
+        return '${base}_nl.json';
+      default:
+        return '${base}_es.json';
+    }
+  }
 
   static Future<Directory> _getConfigsDirectory() async {
     final appDir = await getApplicationDocumentsDirectory();
@@ -56,9 +124,19 @@ class ConfigManager {
       // Siempre incluir la configuración por defecto
       configs.add(ConfigInfo(
         id: _defaultConfigId,
-        name: 'Configuración Por Defecto',
+        name: _defaultConfigId,
         isDefault: true,
+        isBuiltIn: true,
       ));
+
+      for (final builtIn in _builtInConfigs) {
+        configs.add(ConfigInfo(
+          id: builtIn['id'] ?? '',
+          name: builtIn['id'] ?? '',
+          isDefault: false,
+          isBuiltIn: true,
+        ));
+      }
 
       if (await configsFile.exists()) {
         final content = await configsFile.readAsString();
@@ -74,8 +152,9 @@ class ConfigManager {
       // En caso de error, al menos devolver la configuración por defecto
       return [ConfigInfo(
         id: _defaultConfigId,
-        name: 'Configuración Por Defecto',
+        name: _defaultConfigId,
         isDefault: true,
+        isBuiltIn: true,
       )];
     }
   }
@@ -85,7 +164,7 @@ class ConfigManager {
     final configsFile = File('${configDir.path}/$_configsFileName');
     
     // Solo guardar las configuraciones no predeterminadas
-    final customConfigs = configs.where((c) => !c.isDefault).toList();
+    final customConfigs = configs.where((c) => !c.isDefault && !c.isBuiltIn).toList();
     final configsJson = customConfigs.map((c) => c.toJson()).toList();
     
     await configsFile.writeAsString(json.encode(configsJson));
@@ -99,13 +178,14 @@ class ConfigManager {
       
       // Validar que tenga al menos una dificultad y eventos
       if (config.difficulties.isEmpty) {
-        throw Exception('La configuración debe tener al menos una dificultad');
+        throw const ConfigException(errorMissingDifficulties);
       }
       if (config.events.isEmpty) {
-        throw Exception('La configuración debe tener al menos un evento');
+        throw const ConfigException(errorMissingEvents);
       }
     } catch (e) {
-      throw Exception('Archivo JSON inválido: ${e.toString()}');
+      if (e is ConfigException) rethrow;
+      throw ConfigException(errorInvalidJson, details: e.toString());
     }
     
     final configDir = await _getConfigsDirectory();
@@ -128,10 +208,12 @@ class ConfigManager {
     return configId;
   }
 
-  static Future<String> getConfigContent(String configId) async {
+  static Future<String> getConfigContent(String configId, {Locale? locale}) async {
     if (configId == _defaultConfigId) {
       // Cargar la configuración por defecto desde assets
-      return await rootBundle.loadString('assets/dominance_config.json');
+      return await rootBundle.loadString(_defaultConfigAsset(locale));
+    } else if (isBuiltInConfigId(configId)) {
+      return await rootBundle.loadString(_builtInConfigAsset(configId, locale));
     } else {
       // Cargar configuración personalizada
       final configDir = await _getConfigsDirectory();
@@ -140,15 +222,15 @@ class ConfigManager {
     }
   }
 
-  static Future<GameConfig> loadConfig(String configId) async {
-    final content = await getConfigContent(configId);
+  static Future<GameConfig> loadConfig(String configId, {Locale? locale}) async {
+    final content = await getConfigContent(configId, locale: locale);
     final jsonData = json.decode(content);
     return GameConfig.fromJson(jsonData);
   }
 
   static Future<void> deleteConfig(String configId) async {
-    if (configId == _defaultConfigId) {
-      throw Exception('No se puede eliminar la configuración por defecto');
+    if (configId == _defaultConfigId || isBuiltInConfigId(configId)) {
+      throw const ConfigException(errorDeleteDefault);
     }
 
     final configDir = await _getConfigsDirectory();
@@ -191,8 +273,8 @@ class ConfigManager {
     await activeFile.writeAsString(configId);
   }
 
-  static Future<GameConfig> loadActiveConfig() async {
+  static Future<GameConfig> loadActiveConfig({Locale? locale}) async {
     final activeId = await getActiveConfigId();
-    return await loadConfig(activeId);
+    return await loadConfig(activeId, locale: locale);
   }
 }

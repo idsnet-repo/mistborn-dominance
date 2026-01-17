@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'l10n/app_localizations.dart';
 import 'ui/home_page.dart';
 import 'ui/onboarding_page.dart';
 
@@ -7,8 +8,48 @@ void main() {
   runApp(const MistbornApp());
 }
 
-class MistbornApp extends StatelessWidget {
+class MistbornApp extends StatefulWidget {
   const MistbornApp({super.key});
+
+  static MistbornAppState? of(BuildContext context) =>
+      context.findAncestorStateOfType<MistbornAppState>();
+
+  @override
+  State<MistbornApp> createState() => MistbornAppState();
+}
+
+class MistbornAppState extends State<MistbornApp> {
+  Locale? _overrideLocale;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadLocaleOverride();
+  }
+
+  Locale? get localeOverride => _overrideLocale;
+
+  Future<void> setLocaleOverride(Locale? locale) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (locale == null) {
+      await prefs.remove('locale_override');
+    } else {
+      await prefs.setString('locale_override', locale.languageCode);
+    }
+    setState(() {
+      _overrideLocale = locale;
+    });
+  }
+
+  Future<void> _loadLocaleOverride() async {
+    final prefs = await SharedPreferences.getInstance();
+    final code = prefs.getString('locale_override');
+    if (code != null && code.isNotEmpty) {
+      setState(() {
+        _overrideLocale = Locale(code);
+      });
+    }
+  }
 
   static ThemeData _buildMistbornTheme(bool isDark) {
     // Paleta mejorada inspirada en Mistborn - más elegante y vibrante
@@ -108,7 +149,10 @@ class MistbornApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Mistborn Dominance',
+      locale: _overrideLocale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
 
       // Tema Mistborn - atmósfera sombría y metálica
       theme: _buildMistbornTheme(false),
@@ -173,6 +217,8 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: const Color(0xFF121212),
       body: Center(
@@ -202,9 +248,9 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               const SizedBox(height: 32),
               
               // Título
-              const Text(
-                'Mistborn Dominance',
-                style: TextStyle(
+              Text(
+                l10n.appTitle,
+                style: const TextStyle(
                   color: Color(0xFFFFB300),
                   fontSize: 32,
                   fontWeight: FontWeight.bold,
@@ -213,9 +259,9 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               const SizedBox(height: 16),
               
               // Subtítulo
-              const Text(
-                'Companion App',
-                style: TextStyle(
+              Text(
+                l10n.companionApp,
+                style: const TextStyle(
                   color: Colors.white70,
                   fontSize: 18,
                 ),

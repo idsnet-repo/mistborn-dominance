@@ -162,6 +162,8 @@ Controla cuántas veces puede aparecer un evento en una partida:
 | `name` | String | ✅ Sí | Nombre que ve el jugador |
 | `xCurve` | Array[Integer] | ✅ Sí | Array de exactamente 16 valores (filas 1-16) |
 
+**Nota:** la app usa la primera dificultad del archivo para la partida. Si quieres varias curvas, crea varias configuraciones separadas.
+
 ### 📈 Diseño de xCurve
 
 El `xCurve` define cómo progresa X a medida que avanzas en las filas:
@@ -297,11 +299,12 @@ El `xCurve` define cómo progresa X a medida que avanzas en las filas:
 
 ## 📱 Uso en la App
 
-1. Crea tu archivo JSON siguiendo esta guía
-2. Ve a **Configuración** en la app
-3. Toca **"Importar Configuración"**
+1. Crea tu archivo JSON siguiendo esta guia
+2. Ve a **Configuracion** en la app
+3. Toca **"Importar Configuracion"**
 4. Selecciona tu archivo JSON
-5. ¡Listo para jugar con tu configuración personalizada!
+5. En la pantalla principal, usa el dropdown de **Dominance Track** para elegir la configuracion (Intro, Standard A/B, Hard A/B, Extreme o tus custom).
+6. Listo para jugar con tu configuracion personalizada!
 
 ---
 

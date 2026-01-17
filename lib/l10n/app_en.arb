@@ -1,0 +1,144 @@
+{
+  "appTitle": "Mistborn Dominance",
+  "companionApp": "Companion App",
+  "onboardingWelcomeTitle": "Welcome to Mistborn Dominance!",
+  "onboardingWelcomeDescription": "Your digital companion for managing the Dominance Track in Mistborn: Deckbuilding Game.",
+  "onboardingDominanceTitle": "Manage the Dominance Track",
+  "onboardingDominanceDescription": "Press \"Dominance Up\" to advance the Dominance Track and activate events automatically.",
+  "onboardingEventsTitle": "Dynamic Events",
+  "onboardingEventsDescription": "Events are generated automatically based on your position and active configurations.",
+  "onboardingConfigsTitle": "Customizable Configurations",
+  "onboardingConfigsDescription": "Import and export configuration files to fully customize game events.",
+  "onboardingReadyTitle": "Let's Begin!",
+  "onboardingReadyDescription": "Everything is ready. Enjoy your game of Mistborn: Deckbuilding Game!",
+  "onboardingSkip": "Skip",
+  "onboardingPrevious": "Previous",
+  "onboardingNext": "Next",
+  "onboardingStart": "Start",
+  "errorMessage": "Error: {details}",
+  "@errorMessage": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "customBadge": "Custom",
+  "settingsTooltip": "Settings",
+  "difficultyLabel": "Difficulty",
+  "dominanceTrackLabel": "Dominance Track",
+  "rowLabel": "Row",
+  "rowTotalSuffix": "/ 16",
+  "xValueLabel": "X Value",
+  "dominanceUpButton": "Dominance Up",
+  "newGameButton": "New Game",
+  "currentEventTitle": "Current Event",
+  "gameOverTitle": "GAME OVER",
+  "gameOverDescription": "The Lord Ruler has triumphed.\n\nThe heroes have been defeated and Luthadel has fallen under his absolute dominion.",
+  "gameOverRetry": "Press \"New Game\" to try again.",
+  "calmMistMessage": "The mist remains calm... for now.\n\nPress \"Dominance Up\" to trigger the next event.",
+  "xIncreasedMessage": "X has increased to {x}!",
+  "@xIncreasedMessage": {
+    "placeholders": {
+      "x": {}
+    }
+  },
+  "eventHistoryTitle": "Event History",
+  "noEventsYetMessage": "No events yet.\n\nAs you advance on the Dominance Track,\nevents will appear here.",
+  "historyRowMessage": "Row {row} (X={x})",
+  "@historyRowMessage": {
+    "placeholders": {
+      "row": {},
+      "x": {}
+    }
+  },
+  "configPageTitle": "Event Configuration",
+  "importConfigButton": "Import Configuration",
+  "availableConfigsTitle": "Available Configurations",
+  "noCustomConfigsMessage": "No custom configurations yet.",
+  "defaultConfigLabel": "Default configuration",
+  "customConfigLabel": "Custom configuration",
+  "exportTooltip": "Export",
+  "deleteTooltip": "Delete",
+  "confirmDialogTitle": "Delete Configuration",
+  "confirmDeleteMessage": "Are you sure you want to delete \"{name}\"?",
+  "@confirmDeleteMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "nameDialogTitle": "Configuration Name",
+  "nameDialogHint": "Enter a name...",
+  "cancelButton": "Cancel",
+  "saveButton": "Save",
+  "confirmButton": "Confirm",
+  "configActivatedMessage": "Configuration activated",
+  "configDeletedMessage": "Configuration deleted",
+  "configImportedMessage": "Configuration \"{name}\" imported successfully",
+  "@configImportedMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "errorLoadingConfigs": "Error loading configurations: {details}",
+  "@errorLoadingConfigs": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "errorImportingConfig": "Error importing file: {details}",
+  "@errorImportingConfig": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "errorExportingConfig": "Error exporting configuration: {details}",
+  "@errorExportingConfig": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "errorActivatingConfig": "Error activating configuration: {details}",
+  "@errorActivatingConfig": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "errorDeletingConfig": "Error deleting configuration: {details}",
+  "@errorDeletingConfig": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "errorGeneric": "Error: {details}",
+  "@errorGeneric": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "invalidJsonError": "Invalid JSON file: {details}",
+  "@invalidJsonError": {
+    "placeholders": {
+      "details": {}
+    }
+  },
+  "configMissingDifficultyError": "The configuration must have at least one difficulty",
+  "configMissingEventsError": "The configuration must have at least one event",
+  "deleteDefaultConfigError": "Cannot delete the default configuration",
+  "languageSectionTitle": "Language",
+  "languageAutoOption": "Automatic (device language)",
+  "languageSpanishOption": "Spanish",
+  "languageEnglishOption": "English",
+  "languageDutchOption": "Dutch",
+  "shareConfigMessage": "Mistborn Dominance configuration: {name}",
+  "@shareConfigMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "builtInConfigLabel": "Built-in configuration",
+  "trackIntroName": "Intro",
+  "trackStandardAName": "Standard A",
+  "trackStandardBName": "Standard B",
+  "trackHardAName": "Hard A",
+  "trackHardBName": "Hard B",
+  "trackExtremeName": "Extreme"
+}

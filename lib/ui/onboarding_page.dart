@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../l10n/app_localizations.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
@@ -12,33 +13,35 @@ class _OnboardingPageState extends State<OnboardingPage> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
-  final List<OnboardingStep> _steps = [
-    OnboardingStep(
-      icon: Icons.auto_awesome,
-      title: '¡Bienvenido a Mistborn Dominance!',
-      description: 'Tu compañero digital para gestionar el Dominance Track en Mistborn: Deckbuilding Game.',
-    ),
-    OnboardingStep(
-      icon: Icons.trending_up,
-      title: 'Gestiona el Dominance Track',
-      description: 'Presiona "Dominance Up" para avanzar en el track y activar eventos automáticamente.',
-    ),
-    OnboardingStep(
-      icon: Icons.warning_amber,
-      title: 'Eventos Dinámicos',
-      description: 'Los eventos se generan automáticamente basados en tu posición y las configuraciones activas.',
-    ),
-    OnboardingStep(
-      icon: Icons.settings,
-      title: 'Configuraciones Personalizables',
-      description: 'Importa y exporta archivos de configuración para personalizar completamente los eventos del juego.',
-    ),
-    OnboardingStep(
-      icon: Icons.play_arrow,
-      title: '¡Comencemos!',
-      description: 'Todo está listo. ¡Que disfrutes tu partida de Mistborn: Deckbuilding Game!',
-    ),
-  ];
+  List<OnboardingStep> _buildSteps(AppLocalizations l10n) {
+    return [
+      OnboardingStep(
+        icon: Icons.auto_awesome,
+        title: l10n.onboardingWelcomeTitle,
+        description: l10n.onboardingWelcomeDescription,
+      ),
+      OnboardingStep(
+        icon: Icons.trending_up,
+        title: l10n.onboardingDominanceTitle,
+        description: l10n.onboardingDominanceDescription,
+      ),
+      OnboardingStep(
+        icon: Icons.warning_amber,
+        title: l10n.onboardingEventsTitle,
+        description: l10n.onboardingEventsDescription,
+      ),
+      OnboardingStep(
+        icon: Icons.settings,
+        title: l10n.onboardingConfigsTitle,
+        description: l10n.onboardingConfigsDescription,
+      ),
+      OnboardingStep(
+        icon: Icons.play_arrow,
+        title: l10n.onboardingReadyTitle,
+        description: l10n.onboardingReadyDescription,
+      ),
+    ];
+  }
 
   @override
   void dispose() {
@@ -56,6 +59,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final steps = _buildSteps(l10n);
+
     return Scaffold(
       backgroundColor: const Color(0xFF121212),
       body: SafeArea(
@@ -66,7 +72,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: List.generate(
-                  _steps.length,
+                  steps.length,
                   (index) => Expanded(
                     child: Container(
                       height: 4,
@@ -92,9 +98,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     _currentPage = index;
                   });
                 },
-                itemCount: _steps.length,
+                itemCount: steps.length,
                 itemBuilder: (context, index) {
-                  final step = _steps[index];
+                  final step = steps[index];
                   return Padding(
                     padding: const EdgeInsets.all(32),
                     child: Column(
@@ -166,7 +172,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                             );
                           },
                     child: Text(
-                      _currentPage == 0 ? 'Omitir' : 'Anterior',
+                      _currentPage == 0 ? l10n.onboardingSkip : l10n.onboardingPrevious,
                       style: const TextStyle(
                         color: Colors.white54,
                         fontSize: 16,
@@ -176,7 +182,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
                   // Botón Siguiente/Comenzar
                   ElevatedButton(
-                    onPressed: _currentPage == _steps.length - 1
+                    onPressed: _currentPage == steps.length - 1
                         ? _finishOnboarding
                         : () {
                             _pageController.nextPage(
@@ -189,7 +195,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
                     ),
                     child: Text(
-                      _currentPage == _steps.length - 1 ? 'Comenzar' : 'Siguiente',
+                      _currentPage == steps.length - 1 ? l10n.onboardingStart : l10n.onboardingNext,
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 16,

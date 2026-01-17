@@ -1,0 +1,739 @@
+{
+  "events": [
+    {
+      "id": "normal_r01_e01_damage_all_3",
+      "text": "Elke speler loopt 3 schade op.",
+      "tags": [
+        "damage",
+        "mild"
+      ],
+      "source": "intro_like",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 1
+    },
+    {
+      "id": "normal_r01_e01_damage_all_1",
+      "text": "Elke speler moet een metaal opstoken of 3 schade oplopen.",
+      "tags": [
+        "damage",
+        "mild"
+      ],
+      "source": "intro_like",
+      "weight": 2,
+      "maxTimesPerGame": 1,
+      "dominance": 1
+    },
+    {
+      "id": "normal_r01_e02_discard_1",
+      "text": "De Lord Ruler eist eerbetoon: elke speler legt 1 kaart uit zijn hand af.",
+      "tags": [
+        "discard",
+        "hand"
+      ],
+      "source": "intro_like",
+      "weight": 1,
+      "dominance": 1
+    },
+    {
+      "id": "normal_r02_e01_damage_or_discard",
+      "text": "Elke speler loopt {X} schade op of legt 1 kaart uit zijn hand af.",
+      "tags": [
+        "damage",
+        "discard",
+        "choice"
+      ],
+      "source": "intro_like",
+      "maxTimesPerGame": 1,
+      "weight": 2,
+      "dominance": 0
+    },
+    {
+      "id": "normal_r02_e02_discard_highest_cost",
+      "text": "Leg de kaart met de hoogste kosten uit je hand af.",
+      "tags": [
+        "discard",
+        "hand"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 2
+    },
+    {
+      "id": "normal_r02_e02_discard_highest_cost",
+      "text": "Alle Bondgenoten in het spel met meer dan 2 schild worden verslagen.",
+      "tags": [
+        "discard",
+        "hand"
+      ],
+      "source": "custom",
+      "weight": 2,
+      "maxTimesPerGame": 1,
+      "dominance": 2
+    },
+    {
+      "id": "normal_r02_e04_mill_top_1",
+      "text": "De speler met de meeste Levenspunten loopt 6 schade op.",
+      "tags": [
+        "damage",
+        "targeted"
+      ],
+      "source": "intro_like",
+      "weight": 3,
+      "dominance": 2
+    },
+    {
+      "id": "normal_r03_e01_damage_x_all",
+      "text": "Elke speler loopt {X} schade op.",
+      "tags": [
+        "damage"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "dominance": 3
+    },
+    {
+      "id": "normal_r03_e01_damage_x_all",
+      "text": "De speler met de minste Levenspunten loopt 5 schade op.",
+      "tags": [
+        "damage"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "dominance": 3
+    },
+    {
+      "id": "normal_r01_e04_tap_in_play",
+      "text": "De Obligators bewaken de stad: leg tot 2 Bondgenootkaarten die je in het spel hebt af.",
+      "tags": [
+        "tap",
+        "board_control"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 3
+    },
+    {
+      "id": "normal_r03_e02_discard_top_each",
+      "text": "Elke speler mag 4 schade oplopen. Indien hij dit doet, trekt hij 2 kaarten.",
+      "tags": [
+        "damage",
+        "deck"
+      ],
+      "source": "standard_a_like",
+      "weight": 1,
+      "dominance": 3
+    },
+    {
+      "id": "normal_r03_e03_cant_burn_metal_next_turn",
+      "text": "Kies 1 metaal dat je deze beurt hebt gebrand. Je moet dat metaal opstoken.",
+      "tags": [
+        "metals",
+        "restriction"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 3
+    },
+    {
+      "id": "normal_r04_e01_damage_x_or_discard",
+      "text": "Elke speler loopt 2*{X} schade op of legt 2 kaarten uit zijn hand af.",
+      "tags": [
+        "damage",
+        "discard",
+        "choice"
+      ],
+      "source": "standard_a_like",
+      "maxTimesPerGame": 1,
+      "weight": 1,
+      "dominance": 3
+    },
+    {
+      "id": "normal_r04_e03_tap_all_in_play_one_player",
+      "text": "De speler met de meeste bondgenootkaarten in het spel moet tot 2 van die kaarten afleggen.",
+      "tags": [
+        "tap",
+        "board_control"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 3
+    },
+    {
+      "id": "normal_r05_e01_damage_x_all",
+      "text": "Elke speler loopt {X} schade op.",
+      "tags": [
+        "damage"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "dominance": 4
+    },
+    {
+      "id": "normal_r05_e02_discard_2_or_damage",
+      "text": "Elke speler legt 2 kaarten uit zijn hand af of loopt {X} schade op.",
+      "tags": [
+        "discard",
+        "damage",
+        "choice"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 4
+    },
+    {
+      "id": "normal_r05_e02_discard_2_or_damage",
+      "text": "De speler met de meeste Levenspunten loopt 10 schade op.",
+      "tags": [
+        "discard",
+        "damage"
+      ],
+      "source": "intro_like",
+      "weight": 3,
+      "maxTimesPerGame": 1,
+      "dominance": 4
+    },
+    {
+      "id": "normal_r05_e03_mill_top_2",
+      "text": "Leg de bovenste 2 kaarten van je trekstapel af.",
+      "tags": [
+        "mill",
+        "deck"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 4
+    },
+    {
+      "id": "normal_r05_e04_tap_two_in_play",
+      "text": "De Inquisitors patrouilleren in Luthadel: elke speler moet tot 2 Bondgenootkaarten die hij in het spel heeft afleggen.",
+      "tags": [
+        "tap",
+        "board_control"
+      ],
+      "source": "custom",
+      "weight": 2,
+      "maxTimesPerGame": 1,
+      "dominance": 4
+    },
+    {
+      "id": "normal_r06_e01_damage_x_lowest_hp",
+      "text": "De spelers lopen gezamenlijk {X} schade op, gelijk aan het aantal spelers vermenigvuldigd met 5.",
+      "tags": [
+        "damage",
+        "targeted"
+      ],
+      "source": "intro_like",
+      "weight": 2,
+      "maxTimesPerGame": 1,
+      "dominance": 5
+    },
+    {
+      "id": "normal_r06_e02_flare_all_metals_this_turn",
+      "text": "Je moet alle metalen opstoken die je deze beurt hebt gebrand.",
+      "tags": [
+        "metals",
+        "flare"
+      ],
+      "source": "custom",
+      "weight": 2,
+      "maxTimesPerGame": 1,
+      "dominance": 5
+    },
+    {
+      "id": "normal_r06_e03_damage_per_metal_burned",
+      "text": "Je loopt 3 schade op voor elk verschillend metaal dat je deze beurt hebt gebrand (maximaal {X} schade).",
+      "tags": [
+        "metals",
+        "damage"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 5
+    },
+    {
+      "id": "normal_r07_e01_damage_x_all_then_draw1",
+      "text": "Elke speler loopt {X} schade op. Daarna trekt elke speler 1 kaart.",
+      "tags": [
+        "damage",
+        "draw"
+      ],
+      "source": "custom",
+      "weight": 2,
+      "dominance": 6
+    },
+    {
+      "id": "normal_r06_e01_damage_x_all_then_draw1",
+      "text": "Elke speler loopt 6 schade op en krijgt vervolgens 1 Atium.",
+      "tags": [
+        "damage",
+        "draw"
+      ],
+      "source": "intro_like",
+      "weight": 2,
+      "dominance": 6
+    },
+    {
+      "id": "normal_r07_e02_lock_one_metal_next_turn",
+      "text": "De Lord Ruler verderft je: Kies 1 metaal uit je voorraad. Je kunt dat metaal niet branden tot het einde van het spel.",
+      "tags": [
+        "metals",
+        "restriction"
+      ],
+      "source": "custom",
+      "weight": 2,
+      "maxTimesPerGame": 1,
+      "dominance": 6
+    },
+    {
+      "id": "normal_r07_e04_mist_confusion_reorder_top3",
+      "text": "De nevels verwarren je stappen: bekijk de bovenste 3 kaarten van je trekstapel, leg er 1 af en verwijder de overige twee uit het spel.",
+      "tags": [
+        "deck",
+        "selection"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 6
+    },
+    {
+      "id": "normal_r08_e01_damage_x_all_discard1",
+      "text": "Elke speler loopt {X} schade op en legt 1 kaart uit zijn hand af.",
+      "tags": [
+        "damage",
+        "discard"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "maxTimesPerGame": 1,
+      "dominance": 6
+    },
+    {
+      "id": "normal_r08_e02_tap_all_in_play_highest_hp",
+      "text": "De speler met de meeste levenspunten moet 1 van zijn bondgenoten verwijderen.",
+      "tags": [
+        "tap",
+        "board_control"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 6
+    },
+    {
+      "id": "normal_r08_e03_skaa_riots_all_mill_2",
+      "text": "Onlusten onder de skaa: elke speler legt de bovenste 3 kaarten van zijn trekstapel af.",
+      "tags": [
+        "mill",
+        "deck"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 6
+    },
+    {
+      "id": "normal_r08_e04_lose_metal_this_game_soft",
+      "text": "Kies 1 metaal dat je deze ronde hebt gebrand. Je kunt deze niet meer branden tot het einde van het spel.",
+      "tags": [
+        "metals",
+        "restriction"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 6
+    },
+    {
+      "id": "normal_r09_e01_damage_x_all_and_mill1",
+      "text": "Elke speler loopt {X} schade op en legt de bovenste kaart van zijn trekstapel af.",
+      "tags": [
+        "damage",
+        "mill"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r09_e02_discard2_or_damage_x",
+      "text": "Elke speler legt 2 kaarten uit zijn hand af of loopt {X} schade op.",
+      "tags": [
+        "discard",
+        "damage",
+        "choice"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r09_e03_tap_all_metals_in_play",
+      "text": "De metaalvoorraden raken uitgeput: put alle kaarten met betrekking tot metalen die je in het spel hebt uit (tap ze).",
+      "tags": [
+        "tap",
+        "metals",
+        "board_control"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r09_e04_look3_keep1_mill2",
+      "text": "Bekijk de bovenste 3 kaarten van je trekstapel. Neem er 1 in je hand en leg de andere 2 af.",
+      "tags": [
+        "deck",
+        "selection",
+        "mill"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r10_e01_damage_x_lowest_hp_and_tap",
+      "text": "De speler met de minste levenspunten loopt {X} schade op en moet 1 kaart uitputten (tappen) die hij in het spel heeft.",
+      "tags": [
+        "damage",
+        "tap",
+        "targeted"
+      ],
+      "source": "custom",
+      "weight": 2,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r10_e02_flare_all_metals_this_turn_hard",
+      "text": "Je moet alle metalen opstoken (flaren) die je deze beurt hebt gebrand.",
+      "tags": [
+        "metals",
+        "flare"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r10_e03_damage_per_card_in_play",
+      "text": "Je loopt 1 schade op voor elke 2 kaarten die je in het spel hebt (naar boven afgerond), tot een maximum van {X} schade.",
+      "tags": [
+        "damage",
+        "board_control"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r10_e04_each_discards_played_this_turn",
+      "text": "Elke speler kiest 1 kaart die hij deze beurt heeft gespeeld en legt deze af.",
+      "tags": [
+        "discard",
+        "tempo"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r11_e01_damage_x_all_and_discard1",
+      "text": "Elke speler loopt {X} schade op en legt 1 kaart uit zijn hand af.",
+      "tags": [
+        "damage",
+        "discard"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r11_e02_skaa_spies_reveal_hand",
+      "text": "Skaa-spionnen onthullen je plannen: toon je hand en leg 2 kaarten naar keuze af.",
+      "tags": [
+        "discard",
+        "info"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r11_e03_lock_metal_for_two_turns",
+      "text": "Kies 1 metaal dat je deze beurt hebt gebrand. Je kunt dat metaal niet gebruiken tot het einde van het spel. Je kunt nog wel Atium gebruiken om dat metaal te branden.",
+      "tags": [
+        "metals",
+        "restriction"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r11_e04_mist_storm_shuffle_discard_into_deck",
+      "text": "Nevelstorm: schud je aflegstapel door je trekstapel.",
+      "tags": [
+        "deck",
+        "discard_pile"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r12_e01_damage_x_all_strong",
+      "text": "De kracht van de Lord Ruler groeit: elke speler loopt {X} schade op.",
+      "tags": [
+        "damage"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r12_e02_discard3_or_damage_x",
+      "text": "Elke speler legt 3 kaarten uit zijn hand af of loopt {X} schade op.",
+      "tags": [
+        "discard",
+        "damage",
+        "choice"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r12_e03_tap_all_in_play_yours",
+      "text": "De Inquisitors vallen aan: put alle kaarten die je in het spel hebt uit (tap ze).",
+      "tags": [
+        "tap",
+        "board_control"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r12_e04_mill_top_3",
+      "text": "Leg de bovenste 3 kaarten van je trekstapel af.",
+      "tags": [
+        "mill",
+        "deck"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 7
+    },
+    {
+      "id": "normal_r13_e01_damage_x_all_and_discard2",
+      "text": "Elke speler loopt {X} schade op en legt 2 kaarten uit zijn hand af.",
+      "tags": [
+        "damage",
+        "discard"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r13_e02_sacrifice_in_play_or_big_damage",
+      "text": "Kies: leg 1 kaart af die je in het spel hebt of loop {X} schade op.",
+      "tags": [
+        "board_control",
+        "damage",
+        "choice"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r13_e03_lock_two_metals_for_two_turns",
+      "text": "Kies tot 2 metalen die je deze beurt hebt gebrand. Je kunt die metalen gedurende je volgende 2 beurten niet branden.",
+      "tags": [
+        "metals",
+        "restriction"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r13_e04_riots_all_mill_3",
+      "text": "Ernstige onlusten in de stad: elke speler legt de bovenste 3 kaarten van zijn trekstapel af.",
+      "tags": [
+        "mill",
+        "deck"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r14_e01_damage_x_lowest_and_highest_hp",
+      "text": "De speler met de minste levenspunten en de speler met de meeste levenspunten lopen elk {X} schade op.",
+      "tags": [
+        "damage",
+        "targeted"
+      ],
+      "source": "custom",
+      "weight": 2,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r14_e02_permanent_lose_one_metal_used_this_turn",
+      "text": "De Lord Ruler markeert je geest: kies 1 metaal dat je deze beurt hebt gebrand. Je kunt dat metaal gedurende het hele spel niet meer branden.",
+      "tags": [
+        "metals",
+        "permanent_penalty"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r14_e03_tap_all_in_play_and_cant_untap_next_turn",
+      "text": "Verwijder alle Bondgenootkaarten die je in het spel hebt.",
+      "tags": [
+        "tap",
+        "board_control",
+        "tempo"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r14_e04_discard_hand_to_draw2_or_damage_x",
+      "text": "Kies: leg je hele hand af en trek 2 kaarten, of loop {X} schade op.",
+      "tags": [
+        "discard",
+        "draw",
+        "damage",
+        "choice"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r15_e01_big_damage_x_all",
+      "text": "De wil van de Lord Ruler verplettert alle weerstand: elke speler loopt {X} schade op.",
+      "tags": [
+        "damage"
+      ],
+      "source": "standard_a_like",
+      "weight": 2,
+      "maxTimesPerGame": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r15_e02_permanent_lose_one_metal_from_reserve",
+      "text": "De Lord Ruler heeft je vermogen om een metaal te branden weggenomen: kies 1 metaal uit je voorraad. Je kunt dat metaal gedurende het hele spel niet meer branden.",
+      "tags": [
+        "metals",
+        "permanent_penalty"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r15_e03_discard2_in_play_or_damage_x",
+      "text": "Kies: leg 2 kaarten af die je in het spel hebt of loop {X} schade op.",
+      "tags": [
+        "board_control",
+        "damage",
+        "choice"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r15_e04_mist_eruption_shuffle_all_discard_into_deck",
+      "text": "Neveluitbarsting: schud je hele aflegstapel en leg deze bovenop je trekstapel.",
+      "tags": [
+        "deck",
+        "discard_pile"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r16_e01_massive_damage_x_all",
+      "text": "Absolute heerschappij: elke speler loopt {X} schade op.",
+      "tags": [
+        "damage",
+        "finale"
+      ],
+      "source": "custom",
+      "weight": 2,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r16_e02_permanent_lose_one_metal_used_this_round",
+      "text": "De Lord Ruler rukt een deel van je ziel weg: kies 2 metalen die je deze ronde hebt gebrand. Je kunt die metalen gedurende het hele spel niet meer branden.",
+      "tags": [
+        "metals",
+        "permanent_penalty"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 8
+    },
+    {
+      "id": "normal_r16_e03_everyone_discards_hand",
+      "text": "Alle spelers leggen hun hand af.",
+      "tags": [
+        "discard",
+        "hand",
+        "finale"
+      ],
+      "source": "custom",
+      "weight": 1,
+      "maxTimesPerGame": 1,
+      "dominance": 8
+    },
+    {
+      "id": "generic_event_01",
+      "text": "De wind fluistert geheimen: trek 1 extra kaart in je volgende beurt.",
+      "tags": [
+        "generic",
+        "draw"
+      ],
+      "source": "custom",
+      "maxTimesPerGame": 1,
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "normal",
+      "name": "Normaal",
+      "xCurve": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "id": "extreme_x02_01",
+      "text": "Elke speler krijgt 2.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x03_01",
+      "text": "Elke speler krijgt 3 en moet een Bondgenoot naar keuze verslaan.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x03_02",
+      "text": "Elke speler krijgt 3.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x04_01",
+      "text": "Elke speler moet er 4 incasseren en een Bondgenoot naar keuze verslaan.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x04_02",
+      "text": "Elke speler krijgt 4.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x05_01",
+      "text": "Elke speler krijgt 5.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x05_02",
+      "text": "Elke speler moet er 5 incasseren en een Bondgenoot naar keuze verslaan.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x06_01",
+      "text": "Elke speler krijgt 6.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x06_02",
+      "text": "Elke speler krijgt 6.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x07_01",
+      "text": "Elke speler moet er 7 incasseren en een Bondgenoot naar keuze verslaan.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x07_02",
+      "text": "Elke speler krijgt 7.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x08_01",
+      "text": "Elke speler krijgt 8.",
+      "dominance": 8,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x08_02",
+      "text": "Elke speler moet er 8 incasseren en een Bondgenoot naar keuze verslaan.",
+      "dominance": 8,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x09_01",
+      "text": "De Mists stijgen op! Alle verslagen spelers mogen weer tot leven komen met 16 gezondheid.",
+      "dominance": 9,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x10_01",
+      "text": "Elke speler krijgt 10.",
+      "dominance": 10,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "extreme_x10_02",
+      "text": "Extra Dominance doet 15 aan elke speler.",
+      "dominance": 10,
+      "source": "print_play",
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "extreme",
+      "name": "Extreme",
+      "xCurve": [
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8,
+        9,
+        10
+      ]
+    }
+  ]
+}

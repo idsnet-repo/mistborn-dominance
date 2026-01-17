@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "id": "hard_b_x01_01",
+      "text": "Geen effect.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x02_01",
+      "text": "Elke speler Flared een metaal of krijgt er 4.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x02_02",
+      "text": "Elke speler krijgt er 5.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x03_01",
+      "text": "Elke speler krijgt er 4 voor elke Adversary voor zich.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x03_02",
+      "text": "Verwijder alle zwarte blokjes van Adversary-schilden.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x04_01",
+      "text": "Elke speler mag er 6 krijgen. Als ze dat doen, krijgen ze 3 boxings.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x04_02",
+      "text": "Elke speler krijgt er 3 en verslaat een Ally voor elke Adversary voor zich.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x04_03",
+      "text": "In de speelvolgorde moet elke speler, indien mogelijk, een verslagen Adversary kiezen en deze voor zich in het spel leggen.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x04_04",
+      "text": "Verwijder alle zwarte blokjes van Adversary-schilden.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x05_01",
+      "text": "Versla de Ally met de hoogste kosten van elke speler. Elke speler krijgt er 6.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x05_02",
+      "text": "Elke speler krijgt er 4 voor elk onbedekt schild van een Adversary voor zich.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x06_01",
+      "text": "Elke speler trekt 2 kaarten en legt er dan 3 af.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x06_02",
+      "text": "In de speelvolgorde moet elke speler, indien mogelijk, een verslagen Adversary kiezen en deze voor zich in het spel leggen.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x07_01",
+      "text": "The Mists Rise! Elke speler ververst alle metalen of verslaat maximaal 2 Adversaries voor zich.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x07_02",
+      "text": "Elke speler krijgt er 10.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x07_03",
+      "text": "Extra Dominance doet 10 aan elke speler.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "hard_b",
+      "name": "Hard B",
+      "xCurve": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8
+      ]
+    }
+  ]
+}

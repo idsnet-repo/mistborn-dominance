@@ -1,0 +1,140 @@
+{
+  "events": [
+    {
+      "id": "hard_b_x01_01",
+      "text": "No effect.",
+      "dominance": 1,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x02_01",
+      "text": "Each player Flares a metal or takes 4.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x02_02",
+      "text": "Each player takes 5.",
+      "dominance": 2,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x03_01",
+      "text": "Each player takes 4 for each Adversary in front of them.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x03_02",
+      "text": "Clear all black cubes on Adversary shields.",
+      "dominance": 3,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x04_01",
+      "text": "Each player may take 6. If they do, they gain 3 boxings.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x04_02",
+      "text": "Each player takes 3 and defeats an Ally for each Adversary in front of them.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x04_03",
+      "text": "In turn order, each player must choose a defeated Adversary, if possible, and put it into play in front of them.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x04_04",
+      "text": "Clear all black cubes on Adversary shields.",
+      "dominance": 4,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x05_01",
+      "text": "Defeat each player's highest cost Ally. Each player takes 6.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x05_02",
+      "text": "Each player takes 4 for each Adversary's uncovered shield in front of them.",
+      "dominance": 5,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x06_01",
+      "text": "Each player draws 2 cards then discards 3 cards.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x06_02",
+      "text": "In turn order, each player must choose a defeated Adversary, if possible, and put it into play in front of them.",
+      "dominance": 6,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x07_01",
+      "text": "The Mists Rise! Each player refreshes all metals or defeats up to 2 Adversaries in front of them.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x07_02",
+      "text": "Each player takes 10.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    },
+    {
+      "id": "hard_b_x07_03",
+      "text": "Additional Dominance does 10 to each player.",
+      "dominance": 7,
+      "source": "print_play",
+      "weight": 1
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "hard_b",
+      "name": "Hard B",
+      "xCurve": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7,
+        7,
+        8,
+        8
+      ]
+    }
+  ]
+}
